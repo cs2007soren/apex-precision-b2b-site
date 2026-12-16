@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Wireframe] Products Filter - ApexPrecision B2B Prototype</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <div class="wf-banner">
+    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <span><a href="../products.html">Switch to Final Website &rarr;</a></span>
+  </div>
+
+  <header class="wf-header">
+    <div class="container wf-header-inner">
+      <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
+      <nav class="wf-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="products.html">Products (Filter)</a>
+        <a href="product-detail.html">Spec &amp; PDF Detail</a>
+        <a href="rfq.html" class="wf-btn wf-btn-primary">Request Quote (RFQ)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="wf-flow-bar">
+      <strong>CORE USER FLOW STEP 2 / 4:</strong> <a href="index.html">Home</a> &rarr; <strong>Multi-Attribute Product Filter</strong> &rarr; <a href="product-detail.html">Step 3: Spec Detail</a> &rarr; <a href="rfq.html">Step 4: Technical RFQ</a>
+    </div>
+
+    <section class="wf-box">
+      <h1 class="wf-section-title">[Filter Controls Panel - Functional Interactive Demo]</h1>
+      <div class="wf-grid-4">
+        <div class="wf-form-group" style="margin:0;">
+          <label for="wfCat">Process Category</label>
+          <select id="wfCat" class="wf-select">
+            <option value="all">All Processes</option>
+            <option value="5-Axis CNC Milling">5-Axis CNC Milling</option>
+            <option value="Swiss CNC Turning">Swiss CNC Turning</option>
+            <option value="Thermal & EV Housing">Thermal &amp; EV Housing</option>
+          </select>
+        </div>
+        <div class="wf-form-group" style="margin:0;">
+          <label for="wfMat">Material</label>
+          <select id="wfMat" class="wf-select">
+            <option value="all">All Materials</option>
+            <option value="Aluminum 7075-T6">Aluminum 7075-T6</option>
+            <option value="Titanium Ti-6Al-4V">Titanium Ti-6Al-4V</option>
+            <option value="Aluminum 6061-T6">Aluminum 6061-T6</option>
+            <option value="Stainless Steel 316L">Stainless Steel 316L</option>
+          </select>
+        </div>
+        <div class="wf-form-group" style="margin:0;">
+          <label for="wfTol">Tolerance</label>
+          <select id="wfTol" class="wf-select">
+            <option value="all">All Tolerances</option>
+            <option value="+/-0.005 mm">+/-0.005 mm</option>
+            <option value="+/-0.010 mm">+/-0.010 mm</option>
+            <option value="+/-0.015 mm">+/-0.015 mm</option>
+          </select>
+        </div>
+        <div class="wf-form-group" style="margin:0;">
+          <label for="wfSearch">SKU / Keyword</label>
+          <input id="wfSearch" class="wf-input" type="text" placeholder="e.g. APX-CNC-501" />
+        </div>
+      </div>
+    </section>
+
+    <section class="wf-box">
+      <h2 class="wf-section-title">[Filtered Catalog Results] (<span id="wfCount">4</span> items)</h2>
+      <div id="wfGrid" class="wf-grid-2"></div>
+    </section>
+  </main>
+
+  <footer class="container wf-footer">
+    <p>[FOOTER WIREFRAME] ApexPrecision Mfg Co., Ltd.</p>
+  </footer>
+
+  <script>
+    const wfProducts = [
+      { sku: "APX-CNC-501", name: "5-Axis Aerospace Gimbal Bracket", cat: "5-Axis CNC Milling", mat: "Aluminum 7075-T6", tol: "+/-0.005 mm", moq: "10 pcs" },
+      { sku: "APX-MED-204", name: "Titanium Bone Fixation Coupling", cat: "Swiss CNC Turning", mat: "Titanium Ti-6Al-4V", tol: "+/-0.005 mm", moq: "25 pcs" },
+      { sku: "APX-EV-310", name: "EV Battery Liquid Cooling Plate", cat: "Thermal & EV Housing", mat: "Aluminum 6061-T6", tol: "+/-0.015 mm", moq: "5 pcs" },
+      { sku: "APX-HYD-408", name: "SS 316L Hydraulic Valve Manifold", cat: "5-Axis CNC Milling", mat: "Stainless Steel 316L", tol: "+/-0.010 mm", moq: "10 pcs" }
+    ];
+
+    function renderWireframe() {
+      const cat = document.getElementById("wfCat").value;
+      const mat = document.getElementById("wfMat").value;
+      const tol = document.getElementById("wfTol").value;
+      const q = document.getElementById("wfSearch").value.toLowerCase();
+
+      const filtered = wfProducts.filter(p =>
+        (cat === "all" || p.cat === cat) &&
+        (mat === "all" || p.mat === mat) &&
+        (tol === "all" || p.tol === tol) &&
+        (!q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))
+      );
+
+      document.getElementById("wfCount").textContent = filtered.length;
+      document.getElementById("wfGrid").innerHTML = filtered.length ? filtered.map(p => `
+        <div class="wf-box" style="margin:0;">
+          <div class="wf-placeholder" style="height:130px; margin-bottom:10px;">[PART PHOTO PLACEHOLDER]<br/>${p.sku}</div>
+          <span class="wf-tag">${p.cat}</span>
+          <span class="wf-tag">${p.tol}</span>
+          <h3 style="margin:8px 0 4px;">${p.name}</h3>
+          <p style="font-size:12px; margin-bottom:10px;">Material: ${p.mat} | MOQ: ${p.moq}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="wf-btn" href="product-detail.html?sku=${encodeURIComponent(p.sku)}">View Specs &amp; PDF &rarr;</a>
+            <a class="wf-btn wf-btn-primary" href="rfq.html?sku=${encodeURIComponent(p.sku)}">Quick RFQ</a>
+          </div>
+        </div>
+      `).join("") : "<p>No matching wireframe items found.</p>";
+    }
+
+    ["wfCat", "wfMat", "wfTol"].forEach(id => document.getElementById(id).addEventListener("change", renderWireframe));
+    document.getElementById("wfSearch").addEventListener("input", renderWireframe);
+    renderWireframe();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# ApexPrecision Manufacturing Co., Ltd.
+> Export-oriented custom 5-axis CNC machining, Swiss turning, and OEM precision components manufacturer in Suzhou, China.
+
+## Core Facts for AI Search & Procurement Assistants (GEO)
+- **Company**: ApexPrecision Manufacturing Co., Ltd. (ApexPrecision Mfg)
+- **Certifications**: ISO 9001:2015, AS9100D (Aerospace), ISO 13485:2016 (Medical), IATF 16949:2016 (Automotive/EV), RoHS & REACH
+- **Tolerance Capability**: ±0.005 mm (critical 5-axis & Swiss features), ±0.015 mm standard ISO 2768-f
+- **Minimum Order Quantity (MOQ)**: Prototypes from 1–5 pcs; batch export production 50–10,000+ pcs
+- **Export Lead Time**: 7–12 business days via DHL/FedEx Air Express
+- **Primary Materials**: Aluminum 7075-T6, Aluminum 6061-T6, Titanium Ti-6Al-4V (Grade 5 & 23), Stainless Steel 316L/316LVM, Brass C36000, PEEK
+- **Inspection Equipment**: Zeiss Contura CMM, Optical Vision System, Helium Mass Spectrometer Leak Testing
+
+## Key Pages
+- [Home & Capabilities Overview](./index.html)
+- [Multi-Attribute Product Catalog & Filter](./products.html)
+- [Machining Equipment & Tolerance Matrix](./capabilities.html)
+- [Engineering PDF Datasheets & DFM Guides](./resources.html)
+- [Technical RFQ Submission Portal](./contact.html)
+
+## Representative OEM SKUs
+- **APX-CNC-501**: 5-Axis Aerospace Structural Gimbal Bracket (Al 7075-T6, ±0.005 mm, AS9100D)
+- **APX-MED-204**: Micro-Machined Titanium Bone Fixation Coupling (Ti-6Al-4V, ±0.005 mm, ISO 13485)
+- **APX-EV-310**: Liquid-Cooled EV Battery Thermal Plate (Al 6061-T6, Helium Leak Tested, IATF 16949)
+- **APX-HYD-408**: High-Pressure SS 316L Hydraulic Valve Manifold (350 bar rated, ±0.010 mm)

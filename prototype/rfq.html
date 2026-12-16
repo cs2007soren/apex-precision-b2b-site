@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Wireframe] Technical RFQ Flow - ApexPrecision B2B Prototype</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+  <div class="wf-banner">
+    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <span><a href="../contact.html">Switch to Final Website &rarr;</a></span>
+  </div>
+
+  <header class="wf-header">
+    <div class="container wf-header-inner">
+      <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
+      <nav class="wf-nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products (Filter)</a>
+        <a href="product-detail.html">Spec &amp; PDF Detail</a>
+        <a class="active wf-btn wf-btn-primary" href="rfq.html">Request Quote (RFQ)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="wf-flow-bar">
+      <strong>CORE USER FLOW STEP 4 / 4:</strong> <a href="index.html">Home</a> &rarr; <a href="products.html">Products</a> &rarr; <a href="product-detail.html">Spec Detail</a> &rarr; <strong>Submit Technical RFQ &amp; Confirmation</strong>
+    </div>
+
+    <section class="wf-box wf-grid-2">
+      <div>
+        <h1 class="wf-section-title">[Technical RFQ Submission Form]</h1>
+        <form id="wfRfqForm">
+          <div class="wf-form-group">
+            <label for="wfPartSku">Reference Part / SKU</label>
+            <input id="wfPartSku" class="wf-input" type="text" value="APX-CNC-501" />
+          </div>
+          <div class="wf-form-group">
+            <label for="wfRfqMat">Required Material</label>
+            <select id="wfRfqMat" class="wf-select">
+              <option>Aluminum 7075-T6</option>
+              <option>Aluminum 6061-T6</option>
+              <option>Titanium Ti-6Al-4V</option>
+              <option>Stainless Steel 316L</option>
+              <option>Brass C36000</option>
+            </select>
+          </div>
+          <div class="wf-form-group">
+            <label for="wfQty">Target Order Quantity (MOQ: 5+)</label>
+            <input id="wfQty" class="wf-input" type="number" value="50" min="1" required />
+          </div>
+          <div class="wf-form-group">
+            <label for="wfEmail">Business Email *</label>
+            <input id="wfEmail" class="wf-input" type="email" placeholder="engineer@company.com" required />
+          </div>
+          <div class="wf-form-group">
+            <label for="wfNotes">Tolerance / Surface / CAD Drawing Notes</label>
+            <textarea id="wfNotes" class="wf-textarea" rows="3" placeholder="Specify critical tolerances (+/-0.005mm), threading, surface finish, or attach STEP link..."></textarea>
+          </div>
+          <button type="submit" class="wf-btn wf-btn-primary">Submit Technical RFQ &rarr;</button>
+        </form>
+      </div>
+
+      <div>
+        <h2 class="wf-section-title">[Flow Output / Engineering Confirmation]</h2>
+        <div id="wfResult" class="wf-box" style="background:#f9f9f9;">
+          <p><strong>Waiting for submission...</strong></p>
+          <p style="font-size:12px; margin-top:8px;">Fill out the wireframe RFQ form on the left and click Submit to verify the conversion end-state.</p>
+        </div>
+        <div class="wf-box">
+          <strong>[Wireframe Process Checklist]</strong>
+          <ul style="font-size:12px; margin-left:18px; margin-top:8px;">
+            <li>Auto-capture Part SKU from detail page URL</li>
+            <li>Validate technical specs &amp; email format</li>
+            <li>Generate unique Ticket ID (RFQ-2026-XXXX)</li>
+            <li>Trigger 24h DFM Engineering Review promise</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    if (p.get("sku")) document.getElementById("wfPartSku").value = p.get("sku");
+
+    document.getElementById("wfRfqForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ticket = "RFQ-WF-" + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("wfResult").innerHTML = `
+        <p><strong>[SUCCESS] RFQ SUBMITTED</strong></p>
+        <p style="font-size:13px; margin-top:6px;">Ticket ID: <strong>${ticket}</strong></p>
+        <p style="font-size:12px; margin-top:4px;">Part: ${document.getElementById("wfPartSku").value} | Qty: ${document.getElementById("wfQty").value} pcs</p>
+        <p style="font-size:12px; margin-top:4px;">Buyer Email: ${document.getElementById("wfEmail").value}</p>
+        <p style="font-size:12px; margin-top:8px;"><em>Next Step in Real System: Confirmation email sent + Lead recorded in CRM/GA4.</em></p>
+      `;
+    });
+  </script>
+</body>
+</html>
