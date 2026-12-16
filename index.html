@@ -12,17 +12,6 @@
   <link rel="icon" href="assets/images/apex-favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Google Analytics (GA4): Replace G-XXXXXXXXXX with your active Measurement ID -->
-  <!--
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
-  -->
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,12 +60,12 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span>ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span>
-        <span>Export Direct from Suzhou, China</span>
+        <span data-i18n="topbar.certs">ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span>
+        <span data-i18n="topbar.export">Export Direct from Suzhou, China</span>
       </div>
       <div class="top-bar-right">
         <a href="mailto:rfq@apexprecision-mfg.example">rfq@apexprecision-mfg.example</a>
-        <a href="prototype/index.html">HTML Wireframe Prototype &rarr;</a>
+        <a href="prototype/index.html" data-i18n="topbar.proto">HTML Wireframe Prototype &rarr;</a>
       </div>
     </div>
   </div>
@@ -87,25 +76,30 @@
         <span class="brand-mark">APX</span>
         <span>
           ApexPrecision Mfg
-          <span class="brand-sub">Precision CNC &amp; OEM Export</span>
+          <span class="brand-sub" data-i18n="brand.sub">Precision CNC &amp; OEM Export</span>
         </span>
       </a>
 
-      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav">Menu &#9776;</button>
-
       <nav id="mainNav" class="main-nav">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="capabilities.html" class="nav-link">Capabilities</a>
-        <a href="resources.html" class="nav-link">Resources</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Request Quote</a>
+        <a href="index.html" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="products.html" class="nav-link" data-i18n="nav.products">Products</a>
+        <a href="capabilities.html" class="nav-link" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="resources.html" class="nav-link" data-i18n="nav.resources">Resources</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.rfq">Request Quote</a>
       </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">Menu &#9776;</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -115,67 +109,65 @@
             <span class="cert-pill">ISO 13485</span>
             <span class="cert-pill">IATF 16949</span>
           </div>
-          <h1>Custom 5-Axis CNC Machining for Global OEMs</h1>
-          <p class="lead">
+          <h1 data-i18n="home.hero.title">Custom 5-Axis CNC Machining for Global OEMs</h1>
+          <p class="lead" data-i18n-html="home.hero.lead">
             From rapid engineering prototypes to batch export manufacturing, ApexPrecision delivers tight-tolerance metal &amp; polymer components down to <strong>±0.005 mm</strong> with full Zeiss CMM inspection and 24-hour DFM feedback.
           </p>
           <div class="hero-actions">
-            <a href="products.html" class="btn btn-primary btn-lg">Explore Precision Parts &rarr;</a>
-            <a href="contact.html" class="btn btn-outline-light btn-lg">Send CAD &amp; Get Quote</a>
+            <a href="products.html" class="btn btn-primary btn-lg" data-i18n="home.hero.cta1">Explore Precision Parts &rarr;</a>
+            <a href="contact.html" class="btn btn-outline-light btn-lg" data-i18n="home.hero.cta2">Send CAD &amp; Get Quote</a>
           </div>
           <div class="hero-highlights">
-            <span><strong>MOQ:</strong> 5+ pcs</span>
-            <span><strong>Lead Time:</strong> 7–12 Days</span>
-            <span><strong>Export Reach:</strong> 38+ Countries</span>
+            <span data-i18n-html="home.hero.hi1"><strong>MOQ:</strong> 5+ pcs</span>
+            <span data-i18n-html="home.hero.hi2"><strong>Lead Time:</strong> 7–12 Days</span>
+            <span data-i18n-html="home.hero.hi3"><strong>Export Reach:</strong> 38+ Countries</span>
           </div>
         </div>
 
         <div class="hero-visual-card">
           <img src="assets/images/product-aerospace-aluminum.jpg" alt="Precision 5-axis CNC machined aerospace aluminum components" />
           <div class="hero-visual-caption">
-            <span>5-Axis Milled 7075-T6 Aerospace Brackets</span>
+            <span data-i18n="home.hero.caption">5-Axis Milled 7075-T6 Aerospace Brackets</span>
             <span class="mono-badge">±0.005 mm</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Engineering Metrics Strip -->
     <section class="metrics-strip">
       <div class="container metrics-grid">
         <div class="metric-item">
           <div class="metric-value">±0.005 mm</div>
-          <div class="metric-label">Precision Tolerance</div>
-          <div class="metric-sub">Verified per ISO 2768-f &amp; GD&amp;T</div>
+          <div class="metric-label" data-i18n="home.m1.label">Precision Tolerance</div>
+          <div class="metric-sub" data-i18n="home.m1.sub">Verified per ISO 2768-f &amp; GD&amp;T</div>
         </div>
         <div class="metric-item">
-          <div class="metric-value">7–12 Days</div>
-          <div class="metric-label">Rapid Global Delivery</div>
-          <div class="metric-sub">DHL / FedEx Air Express Worldwide</div>
+          <div class="metric-value" data-i18n="home.m2.value">7–12 Days</div>
+          <div class="metric-label" data-i18n="home.m2.label">Rapid Global Delivery</div>
+          <div class="metric-sub" data-i18n="home.m2.sub">DHL / FedEx Air Express Worldwide</div>
         </div>
         <div class="metric-item">
-          <div class="metric-value">42+ Machines</div>
-          <div class="metric-label">5-Axis &amp; Swiss Fleet</div>
-          <div class="metric-sub">DMG MORI, Mazak &amp; Citizen Swiss</div>
+          <div class="metric-value" data-i18n="home.m3.value">42+ Machines</div>
+          <div class="metric-label" data-i18n="home.m3.label">5-Axis &amp; Swiss Fleet</div>
+          <div class="metric-sub" data-i18n="home.m3.sub">DMG MORI, Mazak &amp; Citizen Swiss</div>
         </div>
         <div class="metric-item">
           <div class="metric-value">100% CMM</div>
-          <div class="metric-label">FAI Inspection Reports</div>
-          <div class="metric-sub">Full EN 10204 3.1 Material Traceability</div>
+          <div class="metric-label" data-i18n="home.m4.label">FAI Inspection Reports</div>
+          <div class="metric-sub" data-i18n="home.m4.sub">Full EN 10204 3.1 Material Traceability</div>
         </div>
       </div>
     </section>
 
-    <!-- Industry Applications -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">Target Industries</span>
-            <h2 class="section-title">Engineered for Demanding Export Sectors</h2>
-            <p class="section-desc">Filter our catalog by industry compliance, alloy grade, or machining process to verify fit for your bill of materials.</p>
+            <span class="section-eyebrow" data-i18n="home.ind.eyebrow">Target Industries</span>
+            <h2 class="section-title" data-i18n="home.ind.title">Engineered for Demanding Export Sectors</h2>
+            <p class="section-desc" data-i18n="home.ind.desc">Filter our catalog by industry compliance, alloy grade, or machining process to verify fit for your bill of materials.</p>
           </div>
-          <a href="products.html" class="btn btn-outline">Open Full Filter Catalog &rarr;</a>
+          <a href="products.html" class="btn btn-outline" data-i18n="home.ind.btn">Open Full Filter Catalog &rarr;</a>
         </div>
 
         <div class="grid-3">
@@ -185,9 +177,9 @@
               <span class="card-badge-corner">AS9100D</span>
             </div>
             <div class="card-body">
-              <h3 class="card-title">Aerospace &amp; Robotics</h3>
-              <p class="card-text">Lightweight 7075-T6 gimbal mounts, harmonic drive housings, and UAV optical payloads with Type III hard coat anodizing.</p>
-              <a href="products.html?industry=Aerospace+%26+Robotics" class="btn btn-outline btn-sm" style="margin-top:auto;">Filter Aerospace Parts &rarr;</a>
+              <h3 class="card-title" data-i18n="home.ind.c1.title">Aerospace &amp; Robotics</h3>
+              <p class="card-text" data-i18n="home.ind.c1.desc">Lightweight 7075-T6 gimbal mounts, harmonic drive housings, and UAV optical payloads with Type III hard coat anodizing.</p>
+              <a href="products.html?industry=Aerospace+%26+Robotics" class="btn btn-outline btn-sm" style="margin-top:auto;" data-i18n="home.ind.c1.btn">Filter Aerospace Parts &rarr;</a>
             </div>
           </article>
 
@@ -197,9 +189,9 @@
               <span class="card-badge-corner">ISO 13485</span>
             </div>
             <div class="card-body">
-              <h3 class="card-title">Medical Devices &amp; Diagnostics</h3>
-              <p class="card-text">Biocompatible Ti-6Al-4V bone couplings and 316LVM endoscopic shafts featuring Ra 0.2 µm electropolished finishes.</p>
-              <a href="products.html?industry=Medical+Devices" class="btn btn-outline btn-sm" style="margin-top:auto;">Filter Medical Parts &rarr;</a>
+              <h3 class="card-title" data-i18n="home.ind.c2.title">Medical Devices &amp; Diagnostics</h3>
+              <p class="card-text" data-i18n="home.ind.c2.desc">Biocompatible Ti-6Al-4V bone couplings and 316LVM endoscopic shafts featuring Ra 0.2 µm electropolished finishes.</p>
+              <a href="products.html?industry=Medical+Devices" class="btn btn-outline btn-sm" style="margin-top:auto;" data-i18n="home.ind.c2.btn">Filter Medical Parts &rarr;</a>
             </div>
           </article>
 
@@ -209,56 +201,53 @@
               <span class="card-badge-corner">IATF 16949</span>
             </div>
             <div class="card-body">
-              <h3 class="card-title">EV Thermal &amp; Industrial Automation</h3>
-              <p class="card-text">Helium leak-tested battery cold plates, 350-bar SS 316L hydraulic manifolds, and vacuum RF brass flanges.</p>
-              <a href="products.html?industry=EV+%26+New+Energy" class="btn btn-outline btn-sm" style="margin-top:auto;">Filter EV &amp; Industrial &rarr;</a>
+              <h3 class="card-title" data-i18n="home.ind.c3.title">EV Thermal &amp; Industrial Automation</h3>
+              <p class="card-text" data-i18n="home.ind.c3.desc">Helium leak-tested battery cold plates, 350-bar SS 316L hydraulic manifolds, and vacuum RF brass flanges.</p>
+              <a href="products.html?industry=EV+%26+New+Energy" class="btn btn-outline btn-sm" style="margin-top:auto;" data-i18n="home.ind.c3.btn">Filter EV &amp; Industrial &rarr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Featured Products -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">Precision Catalog</span>
-            <h2 class="section-title">Featured Machined Components</h2>
-            <p class="section-desc">Inspect tolerances, surface specifications, downloadable PDF datasheets, or send an instant RFQ for any SKU.</p>
+            <span class="section-eyebrow" data-i18n="home.feat.eyebrow">Precision Catalog</span>
+            <h2 class="section-title" data-i18n="home.feat.title">Featured Machined Components</h2>
+            <p class="section-desc" data-i18n="home.feat.desc">Inspect tolerances, surface specifications, downloadable PDF datasheets, or send an instant RFQ for any SKU.</p>
           </div>
-          <a href="products.html" class="btn btn-primary">View All 8 SKUs &rarr;</a>
+          <a href="products.html" class="btn btn-primary" data-i18n="home.feat.btn">View All 8 SKUs &rarr;</a>
         </div>
         <div id="homeFeaturedGrid" class="grid-4"></div>
       </div>
     </section>
 
-    <!-- GEO Structured Engineering FAQ -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">Engineering &amp; Sourcing FAQ</span>
-            <h2 class="section-title">Technical Procurement Answers for Global Buyers</h2>
-            <p class="section-desc">Clear, verifiable answers on tolerances, certifications, CAD file formats, and export lead times.</p>
+            <span class="section-eyebrow" data-i18n="home.faq.eyebrow">Engineering &amp; Sourcing FAQ</span>
+            <h2 class="section-title" data-i18n="home.faq.title">Technical Procurement Answers for Global Buyers</h2>
+            <p class="section-desc" data-i18n="home.faq.desc">Clear, verifiable answers on tolerances, certifications, CAD file formats, and export lead times.</p>
           </div>
-          <a href="resources.html" class="btn btn-outline">Download Technical Catalogs &rarr;</a>
+          <a href="resources.html" class="btn btn-outline" data-i18n="home.faq.btn">Download Technical Catalogs &rarr;</a>
         </div>
         <div id="geoFaqList" class="faq-list"></div>
       </div>
     </section>
 
-    <!-- Conversion CTA -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="cta-banner">
           <div>
-            <h2>Ready for a 24-Hour Engineering Quote &amp; DFM Review?</h2>
-            <p>Submit your part number, target material, or 3D STEP drawing specifications directly to our export engineering desk.</p>
+            <h2 data-i18n="home.cta.title">Ready for a 24-Hour Engineering Quote &amp; DFM Review?</h2>
+            <p data-i18n="home.cta.desc">Submit your part number, target material, or 3D STEP drawing specifications directly to our export engineering desk.</p>
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="contact.html" class="btn btn-primary btn-lg">Request Technical Quote &rarr;</a>
-            <a href="assets/docs/ApexPrecision-Capabilities-Catalog-2026.pdf" target="_blank" download class="btn btn-outline-light btn-lg" data-pdf-doc="Capabilities-Catalog-2026.pdf">Download Catalog (PDF)</a>
+            <a href="contact.html" class="btn btn-primary btn-lg" data-i18n="home.cta.btn1">Request Technical Quote &rarr;</a>
+            <a href="assets/docs/ApexPrecision-Capabilities-Catalog-2026.pdf" target="_blank" download class="btn btn-outline-light btn-lg" data-pdf-doc="Capabilities-Catalog-2026.pdf" data-i18n="home.cta.btn2">Download Catalog (PDF)</a>
           </div>
         </div>
       </div>
@@ -270,53 +259,54 @@
       <div class="footer-grid">
         <div>
           <h3>ApexPrecision Manufacturing Co., Ltd.</h3>
-          <p style="margin-bottom: 12px;">ISO 9001:2015, AS9100D, ISO 13485 &amp; IATF 16949 certified CNC machining supplier providing tight-tolerance OEM components worldwide.</p>
-          <p>Suzhou Industrial Park, Jiangsu, China</p>
+          <p style="margin-bottom: 12px;" data-i18n="footer.about">ISO 9001:2015, AS9100D, ISO 13485 &amp; IATF 16949 certified CNC machining supplier providing tight-tolerance OEM components worldwide.</p>
+          <p data-i18n="footer.loc">Suzhou Industrial Park, Jiangsu, China</p>
         </div>
         <div>
-          <h3>Navigation</h3>
+          <h3 data-i18n="footer.navTitle">Navigation</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products &amp; Filter</a></li>
-            <li><a href="capabilities.html">Machining Capabilities</a></li>
-            <li><a href="resources.html">Technical Downloads</a></li>
-            <li><a href="about.html">About &amp; Certifications</a></li>
-            <li><a href="contact.html">Request a Quote (RFQ)</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="products.html" data-i18n="nav.products">Products &amp; Filter</a></li>
+            <li><a href="capabilities.html" data-i18n="nav.capabilities">Machining Capabilities</a></li>
+            <li><a href="resources.html" data-i18n="nav.resources">Technical Downloads</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About &amp; Certifications</a></li>
+            <li><a href="contact.html" data-i18n="nav.rfq">Request a Quote (RFQ)</a></li>
           </ul>
         </div>
         <div>
-          <h3>Core Capabilities</h3>
+          <h3 data-i18n="footer.capTitle">Core Capabilities</h3>
           <ul class="footer-links">
-            <li><a href="products.html?category=5-Axis+CNC+Milling">5-Axis CNC Milling</a></li>
-            <li><a href="products.html?category=Swiss+CNC+Turning">Swiss-Type CNC Turning</a></li>
-            <li><a href="products.html?category=Thermal+%26+EV+Housing">EV Thermal Cold Plates</a></li>
-            <li><a href="capabilities.html">Zeiss CMM Metrology Lab</a></li>
+            <li><a href="products.html?category=5-Axis+CNC+Milling" data-i18n="footer.cap1">5-Axis CNC Milling</a></li>
+            <li><a href="products.html?category=Swiss+CNC+Turning" data-i18n="footer.cap2">Swiss-Type CNC Turning</a></li>
+            <li><a href="products.html?category=Thermal+%26+EV+Housing" data-i18n="footer.cap3">EV Thermal Cold Plates</a></li>
+            <li><a href="capabilities.html" data-i18n="footer.cap4">Zeiss CMM Metrology Lab</a></li>
           </ul>
         </div>
         <div>
-          <h3>Direct Engineering Desk</h3>
+          <h3 data-i18n="footer.deskTitle">Direct Engineering Desk</h3>
           <ul class="footer-links">
             <li>Email: <a href="mailto:rfq@apexprecision-mfg.example">rfq@apexprecision-mfg.example</a></li>
             <li>Tel: +86-512-6288-9042</li>
-            <li><a href="prototype/index.html">Task 1: HTML Wireframe Prototype</a></li>
-            <li><a href="llms.txt">AI / GEO Index (llms.txt)</a></li>
-            <li><a href="sitemap.xml">XML Sitemap</a></li>
+            <li><a href="prototype/index.html" data-i18n="footer.protoLink">Task 1: HTML Wireframe Prototype</a></li>
+            <li><a href="llms.txt" data-i18n="footer.geoLink">AI / GEO Index (llms.txt)</a></li>
+            <li><a href="sitemap.xml" data-i18n="footer.sitemap">XML Sitemap</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 ApexPrecision Manufacturing Co., Ltd. All rights reserved.</span>
-        <span>Built for Global B2B OEM Sourcing · Mobile &amp; SEO/GEO Optimized</span>
+        <span data-i18n="footer.copy">&copy; 2026 ApexPrecision Manufacturing Co., Ltd. All rights reserved.</span>
+        <span data-i18n="footer.note">Built for Global B2B OEM Sourcing · Mobile &amp; SEO/GEO Optimized</span>
       </div>
     </div>
   </footer>
 
   <div class="mobile-sticky-cta">
-    <a href="products.html" class="btn btn-outline" style="flex:1;">Filter Parts</a>
-    <a href="contact.html" class="btn btn-primary" style="flex:1.4;">Request Quote (RFQ)</a>
+    <a href="products.html" class="btn btn-outline" style="flex:1;" data-i18n="sticky.filter">Filter Parts</a>
+    <a href="contact.html" class="btn btn-primary" style="flex:1.4;" data-i18n="sticky.rfq">Request Quote (RFQ)</a>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

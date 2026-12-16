@@ -34,6 +34,34 @@ a {
   color: #ffffff;
 }
 
+.wf-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wf-lang-switch {
+  display: inline-flex;
+  border: 1px solid #ffffff;
+}
+
+.wf-lang-switch button {
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wf-lang-switch button.active {
+  background: #ffffff;
+  color: #111111;
+}
+
 .container {
   max-width: 1120px;
   margin: 0 auto;

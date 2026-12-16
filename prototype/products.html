@@ -8,43 +8,49 @@
 </head>
 <body>
   <div class="wf-banner">
-    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
-    <span><a href="../products.html">Switch to Final Website &rarr;</a></span>
+    <span data-wf-i18n="wf.banner">TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <div class="wf-banner-right">
+      <div class="wf-lang-switch" role="group" aria-label="Wireframe Language">
+        <button type="button" data-wf-btn="en" class="active">EN</button>
+        <button type="button" data-wf-btn="zh">中文</button>
+      </div>
+      <a href="../products.html" data-wf-i18n="wf.toFinal">Switch to Final Website &rarr;</a>
+    </div>
   </div>
 
   <header class="wf-header">
     <div class="container wf-header-inner">
       <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
       <nav class="wf-nav">
-        <a href="index.html">Home</a>
-        <a class="active" href="products.html">Products (Filter)</a>
-        <a href="product-detail.html">Spec &amp; PDF Detail</a>
-        <a href="rfq.html" class="wf-btn wf-btn-primary">Request Quote (RFQ)</a>
+        <a href="index.html" data-wf-i18n="wf.nav.home">Home</a>
+        <a class="active" href="products.html" data-wf-i18n="wf.nav.products">Products (Filter)</a>
+        <a href="product-detail.html" data-wf-i18n="wf.nav.detail">Spec &amp; PDF Detail</a>
+        <a href="rfq.html" class="wf-btn wf-btn-primary" data-wf-i18n="wf.nav.rfq">Request Quote (RFQ)</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="wf-flow-bar">
+    <div class="wf-flow-bar" data-wf-i18n="wf.prd.flow">
       <strong>CORE USER FLOW STEP 2 / 4:</strong> <a href="index.html">Home</a> &rarr; <strong>Multi-Attribute Product Filter</strong> &rarr; <a href="product-detail.html">Step 3: Spec Detail</a> &rarr; <a href="rfq.html">Step 4: Technical RFQ</a>
     </div>
 
     <section class="wf-box">
-      <h1 class="wf-section-title">[Filter Controls Panel - Functional Interactive Demo]</h1>
+      <h1 class="wf-section-title" data-wf-i18n="wf.prd.panelTitle">[Filter Controls Panel - Functional Interactive Demo]</h1>
       <div class="wf-grid-4">
         <div class="wf-form-group" style="margin:0;">
-          <label for="wfCat">Process Category</label>
+          <label for="wfCat" data-wf-i18n="wf.prd.l1">Process Category</label>
           <select id="wfCat" class="wf-select">
-            <option value="all">All Processes</option>
+            <option value="all">All / 全部</option>
             <option value="5-Axis CNC Milling">5-Axis CNC Milling</option>
             <option value="Swiss CNC Turning">Swiss CNC Turning</option>
             <option value="Thermal & EV Housing">Thermal &amp; EV Housing</option>
           </select>
         </div>
         <div class="wf-form-group" style="margin:0;">
-          <label for="wfMat">Material</label>
+          <label for="wfMat" data-wf-i18n="wf.prd.l2">Material</label>
           <select id="wfMat" class="wf-select">
-            <option value="all">All Materials</option>
+            <option value="all">All / 全部</option>
             <option value="Aluminum 7075-T6">Aluminum 7075-T6</option>
             <option value="Titanium Ti-6Al-4V">Titanium Ti-6Al-4V</option>
             <option value="Aluminum 6061-T6">Aluminum 6061-T6</option>
@@ -52,23 +58,23 @@
           </select>
         </div>
         <div class="wf-form-group" style="margin:0;">
-          <label for="wfTol">Tolerance</label>
+          <label for="wfTol" data-wf-i18n="wf.prd.l3">Tolerance</label>
           <select id="wfTol" class="wf-select">
-            <option value="all">All Tolerances</option>
+            <option value="all">All / 全部</option>
             <option value="+/-0.005 mm">+/-0.005 mm</option>
             <option value="+/-0.010 mm">+/-0.010 mm</option>
             <option value="+/-0.015 mm">+/-0.015 mm</option>
           </select>
         </div>
         <div class="wf-form-group" style="margin:0;">
-          <label for="wfSearch">SKU / Keyword</label>
+          <label for="wfSearch" data-wf-i18n="wf.prd.l4">SKU / Keyword</label>
           <input id="wfSearch" class="wf-input" type="text" placeholder="e.g. APX-CNC-501" />
         </div>
       </div>
     </section>
 
     <section class="wf-box">
-      <h2 class="wf-section-title">[Filtered Catalog Results] (<span id="wfCount">4</span> items)</h2>
+      <h2 class="wf-section-title"><span data-wf-i18n="wf.prd.resTitle">[Filtered Catalog Results]</span> (<span id="wfCount">4</span>)</h2>
       <div id="wfGrid" class="wf-grid-2"></div>
     </section>
   </main>
@@ -77,15 +83,17 @@
     <p>[FOOTER WIREFRAME] ApexPrecision Mfg Co., Ltd.</p>
   </footer>
 
+  <script src="wf-i18n.js"></script>
   <script>
     const wfProducts = [
-      { sku: "APX-CNC-501", name: "5-Axis Aerospace Gimbal Bracket", cat: "5-Axis CNC Milling", mat: "Aluminum 7075-T6", tol: "+/-0.005 mm", moq: "10 pcs" },
-      { sku: "APX-MED-204", name: "Titanium Bone Fixation Coupling", cat: "Swiss CNC Turning", mat: "Titanium Ti-6Al-4V", tol: "+/-0.005 mm", moq: "25 pcs" },
-      { sku: "APX-EV-310", name: "EV Battery Liquid Cooling Plate", cat: "Thermal & EV Housing", mat: "Aluminum 6061-T6", tol: "+/-0.015 mm", moq: "5 pcs" },
-      { sku: "APX-HYD-408", name: "SS 316L Hydraulic Valve Manifold", cat: "5-Axis CNC Milling", mat: "Stainless Steel 316L", tol: "+/-0.010 mm", moq: "10 pcs" }
+      { sku: "APX-CNC-501", name: "5-Axis Aerospace Gimbal Bracket", zh: "5轴航空结构云台支架", cat: "5-Axis CNC Milling", mat: "Aluminum 7075-T6", tol: "+/-0.005 mm", moq: "10 pcs" },
+      { sku: "APX-MED-204", name: "Titanium Bone Fixation Coupling", zh: "医疗钛合金骨科固定接头", cat: "Swiss CNC Turning", mat: "Titanium Ti-6Al-4V", tol: "+/-0.005 mm", moq: "25 pcs" },
+      { sku: "APX-EV-310", name: "EV Battery Liquid Cooling Plate", zh: "新能源电池液冷散热板", cat: "Thermal & EV Housing", mat: "Aluminum 6061-T6", tol: "+/-0.015 mm", moq: "5 pcs" },
+      { sku: "APX-HYD-408", name: "SS 316L Hydraulic Valve Manifold", zh: "高压316L不锈钢液压阀块", cat: "5-Axis CNC Milling", mat: "Stainless Steel 316L", tol: "+/-0.010 mm", moq: "10 pcs" }
     ];
 
     function renderWireframe() {
+      const zh = window.WF_I18N && window.WF_I18N.getLang() === "zh";
       const cat = document.getElementById("wfCat").value;
       const mat = document.getElementById("wfMat").value;
       const tol = document.getElementById("wfTol").value;
@@ -95,27 +103,28 @@
         (cat === "all" || p.cat === cat) &&
         (mat === "all" || p.mat === mat) &&
         (tol === "all" || p.tol === tol) &&
-        (!q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))
+        (!q || p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.zh.includes(q))
       );
 
       document.getElementById("wfCount").textContent = filtered.length;
       document.getElementById("wfGrid").innerHTML = filtered.length ? filtered.map(p => `
         <div class="wf-box" style="margin:0;">
-          <div class="wf-placeholder" style="height:130px; margin-bottom:10px;">[PART PHOTO PLACEHOLDER]<br/>${p.sku}</div>
+          <div class="wf-placeholder" style="height:130px; margin-bottom:10px;">[${zh ? "零件照片占位区" : "PART PHOTO PLACEHOLDER"}]<br/>${p.sku}</div>
           <span class="wf-tag">${p.cat}</span>
           <span class="wf-tag">${p.tol}</span>
-          <h3 style="margin:8px 0 4px;">${p.name}</h3>
-          <p style="font-size:12px; margin-bottom:10px;">Material: ${p.mat} | MOQ: ${p.moq}</p>
+          <h3 style="margin:8px 0 4px;">${zh ? p.zh : p.name}</h3>
+          <p style="font-size:12px; margin-bottom:10px;">${zh ? "材质" : "Material"}: ${p.mat} | MOQ: ${p.moq}</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="wf-btn" href="product-detail.html?sku=${encodeURIComponent(p.sku)}">View Specs &amp; PDF &rarr;</a>
-            <a class="wf-btn wf-btn-primary" href="rfq.html?sku=${encodeURIComponent(p.sku)}">Quick RFQ</a>
+            <a class="wf-btn" href="product-detail.html?sku=${encodeURIComponent(p.sku)}">${zh ? "规格与 PDF →" : "View Specs &amp; PDF &rarr;"}</a>
+            <a class="wf-btn wf-btn-primary" href="rfq.html?sku=${encodeURIComponent(p.sku)}">${zh ? "快速询盘" : "Quick RFQ"}</a>
           </div>
         </div>
-      `).join("") : "<p>No matching wireframe items found.</p>";
+      `).join("") : `<p>${zh ? "无匹配线框条目。" : "No matching wireframe items found."}</p>`;
     }
 
     ["wfCat", "wfMat", "wfTol"].forEach(id => document.getElementById(id).addEventListener("change", renderWireframe));
     document.getElementById("wfSearch").addEventListener("input", renderWireframe);
+    document.querySelectorAll("[data-wf-btn]").forEach(btn => btn.addEventListener("click", () => setTimeout(renderWireframe, 0)));
     renderWireframe();
   </script>
 </body>

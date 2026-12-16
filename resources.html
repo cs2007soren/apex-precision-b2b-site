@@ -35,8 +35,8 @@
 <body>
   <div class="top-bar">
     <div class="container top-bar-inner">
-      <div class="top-bar-left"><span>ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span></div>
-      <div class="top-bar-right"><a href="llms.txt">AI / GEO Structured Summary (llms.txt) &rarr;</a></div>
+      <div class="top-bar-left"><span data-i18n="topbar.certs">ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span></div>
+      <div class="top-bar-right"><a href="llms.txt" data-i18n="topbar.llms">AI / GEO Structured Summary (llms.txt) &rarr;</a></div>
     </div>
   </div>
 
@@ -44,25 +44,31 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-logo">
         <span class="brand-mark">APX</span>
-        <span>ApexPrecision Mfg<span class="brand-sub">Precision CNC &amp; OEM Export</span></span>
+        <span>ApexPrecision Mfg<span class="brand-sub" data-i18n="brand.sub">Precision CNC &amp; OEM Export</span></span>
       </a>
-      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav">Menu &#9776;</button>
       <nav id="mainNav" class="main-nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="capabilities.html" class="nav-link">Capabilities</a>
-        <a href="resources.html" class="nav-link active">Resources</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Request Quote</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="products.html" class="nav-link" data-i18n="nav.products">Products</a>
+        <a href="capabilities.html" class="nav-link" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="resources.html" class="nav-link active" data-i18n="nav.resources">Resources</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.rfq">Request Quote</a>
       </nav>
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">Menu &#9776;</button>
+      </div>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Technical Resources</div>
-      <h1>Technical Documentation &amp; Download Center</h1>
-      <p>Instant engineering access to our 2026 capability catalog, CNC Design for Manufacturability (DFM) guide, sample CMM inspection reports, and individual SKU datasheets.</p>
+      <div class="breadcrumb" data-i18n-html="res.bc"><a href="index.html">Home</a> / Technical Resources</div>
+      <h1 data-i18n="res.h1">Technical Documentation &amp; Download Center</h1>
+      <p data-i18n="res.lead">Instant engineering access to our 2026 capability catalog, CNC Design for Manufacturability (DFM) guide, sample CMM inspection reports, and individual SKU datasheets.</p>
     </div>
   </section>
 
@@ -70,8 +76,8 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="section-eyebrow">Engineering Publications</span>
-          <h2 class="section-title">Master Catalogs &amp; Quality Reports</h2>
+          <span class="section-eyebrow" data-i18n="res.eyebrow1">Engineering Publications</span>
+          <h2 class="section-title" data-i18n="res.title1">Master Catalogs &amp; Quality Reports</h2>
         </div>
       </div>
 
@@ -79,8 +85,8 @@
 
       <div class="section-header" style="margin-bottom:18px;">
         <div>
-          <span class="section-eyebrow">SKU Specifications</span>
-          <h2 class="section-title" style="font-size:1.45rem;">Individual Product PDF Datasheets</h2>
+          <span class="section-eyebrow" data-i18n="res.eyebrow2">SKU Specifications</span>
+          <h2 class="section-title" style="font-size:1.45rem;" data-i18n="res.title2">Individual Product PDF Datasheets</h2>
         </div>
       </div>
 
@@ -88,10 +94,10 @@
         <table class="spec-table">
           <thead>
             <tr>
-              <th>Part Number</th>
-              <th>Component Name</th>
-              <th>Material &amp; Tolerance</th>
-              <th>Technical PDF</th>
+              <th data-i18n="res.th1">Part Number</th>
+              <th data-i18n="res.th2">Component Name</th>
+              <th data-i18n="res.th3">Material &amp; Tolerance</th>
+              <th data-i18n="res.th4">Technical PDF</th>
             </tr>
           </thead>
           <tbody id="partDatasheetRows"></tbody>
@@ -100,8 +106,8 @@
 
       <div class="section-header" style="margin-bottom:18px;">
         <div>
-          <span class="section-eyebrow">GEO / AI Search Ready Knowledge Base</span>
-          <h2 class="section-title" style="font-size:1.45rem;">Frequently Asked Engineering &amp; Export Questions</h2>
+          <span class="section-eyebrow" data-i18n="res.eyebrow3">GEO / AI Search Ready Knowledge Base</span>
+          <h2 class="section-title" style="font-size:1.45rem;" data-i18n="res.title3">Frequently Asked Engineering &amp; Export Questions</h2>
         </div>
       </div>
       <div id="geoFaqList" class="faq-list"></div>
@@ -112,17 +118,18 @@
     <div class="container">
       <div class="footer-bottom" style="padding-top:0; border-top:none;">
         <span>&copy; 2026 ApexPrecision Manufacturing Co., Ltd.</span>
-        <a href="contact.html" style="color:#93c5fd;">Request Custom DFM Review &rarr;</a>
+        <a href="contact.html" style="color:#93c5fd;" data-i18n="res.footerLink">Request Custom DFM Review &rarr;</a>
       </div>
     </div>
   </footer>
 
   <div class="mobile-sticky-cta">
-    <a href="products.html" class="btn btn-outline" style="flex:1;">Filter Parts</a>
-    <a href="contact.html" class="btn btn-primary" style="flex:1.4;">Request Quote</a>
+    <a href="products.html" class="btn btn-outline" style="flex:1;" data-i18n="sticky.filter">Filter Parts</a>
+    <a href="contact.html" class="btn btn-primary" style="flex:1.4;" data-i18n="sticky.rfq">Request Quote</a>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

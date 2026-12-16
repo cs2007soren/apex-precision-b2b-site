@@ -8,24 +8,30 @@
 </head>
 <body>
   <div class="wf-banner">
-    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
-    <span><a href="../index.html">Switch to Final Website &rarr;</a></span>
+    <span data-wf-i18n="wf.banner">TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <div class="wf-banner-right">
+      <div class="wf-lang-switch" role="group" aria-label="Wireframe Language">
+        <button type="button" data-wf-btn="en" class="active">EN</button>
+        <button type="button" data-wf-btn="zh">中文</button>
+      </div>
+      <a href="../index.html" data-wf-i18n="wf.toFinal">Switch to Final Website &rarr;</a>
+    </div>
   </div>
 
   <header class="wf-header">
     <div class="container wf-header-inner">
       <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
       <nav class="wf-nav">
-        <a class="active" href="index.html">Home</a>
-        <a href="products.html">Products (Filter)</a>
-        <a href="product-detail.html">Spec &amp; PDF Detail</a>
-        <a href="rfq.html" class="wf-btn wf-btn-primary">Request Quote (RFQ)</a>
+        <a class="active" href="index.html" data-wf-i18n="wf.nav.home">Home</a>
+        <a href="products.html" data-wf-i18n="wf.nav.products">Products (Filter)</a>
+        <a href="product-detail.html" data-wf-i18n="wf.nav.detail">Spec &amp; PDF Detail</a>
+        <a href="rfq.html" class="wf-btn wf-btn-primary" data-wf-i18n="wf.nav.rfq">Request Quote (RFQ)</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="wf-flow-bar">
+    <div class="wf-flow-bar" data-wf-i18n="wf.idx.flow">
       <strong>CORE USER FLOW STEP 1 / 4:</strong> Home Discovery &rarr; <a href="products.html">Step 2: Filter Products</a> &rarr; <a href="product-detail.html">Step 3: Check Specs &amp; Download PDF</a> &rarr; <a href="rfq.html">Step 4: Submit Technical RFQ</a>
     </div>
 
@@ -34,70 +40,71 @@
         <span class="wf-tag">ISO 9001:2015</span>
         <span class="wf-tag">AS9100D</span>
         <span class="wf-tag">ISO 13485</span>
-        <h1 style="font-size: 24px; margin: 12px 0;">[H1] Custom Precision CNC Machining for Global OEMs</h1>
-        <p style="margin-bottom: 16px;">[Subheadline] Tolerance down to +/-0.005mm. Prototyping to batch export production in 7-12 days.</p>
+        <h1 style="font-size: 24px; margin: 12px 0;" data-wf-i18n="wf.idx.h1">[H1] Custom Precision CNC Machining for Global OEMs</h1>
+        <p style="margin-bottom: 16px;" data-wf-i18n="wf.idx.p">[Subheadline] Tolerance down to +/-0.005mm. Prototyping to batch export production in 7-12 days.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="products.html" class="wf-btn wf-btn-primary">Browse &amp; Filter Products &rarr;</a>
-          <a href="rfq.html" class="wf-btn">Direct Technical RFQ</a>
+          <a href="products.html" class="wf-btn wf-btn-primary" data-wf-i18n="wf.idx.cta1">Browse &amp; Filter Products &rarr;</a>
+          <a href="rfq.html" class="wf-btn" data-wf-i18n="wf.idx.cta2">Direct Technical RFQ</a>
         </div>
       </div>
-      <div class="wf-placeholder" style="min-height: 220px;">
+      <div class="wf-placeholder" style="min-height: 220px;" data-wf-i18n="wf.idx.heroPh">
         [HERO IMAGE PLACEHOLDER: 16:9]<br />
         5-Axis CNC Machining Center &amp; Precision Metal Components
       </div>
     </section>
 
     <section class="wf-box">
-      <h2 class="wf-section-title">[KPI / Trust Metrics Bar]</h2>
+      <h2 class="wf-section-title" data-wf-i18n="wf.idx.kpiTitle">[KPI / Trust Metrics Bar]</h2>
       <div class="wf-grid-4">
         <div class="wf-box" style="margin:0; text-align:center;">
-          <strong>+/-0.005 mm</strong><br /><small>Precision Tolerance</small>
+          <strong>+/-0.005 mm</strong><br /><small data-wf-i18n="wf.idx.k1">Precision Tolerance</small>
         </div>
         <div class="wf-box" style="margin:0; text-align:center;">
-          <strong>7-12 Days</strong><br /><small>Rapid Export Lead Time</small>
+          <strong>7-12 Days</strong><br /><small data-wf-i18n="wf.idx.k2">Rapid Export Lead Time</small>
         </div>
         <div class="wf-box" style="margin:0; text-align:center;">
-          <strong>5 Pieces</strong><br /><small>Minimum Order Quantity</small>
+          <strong>5 Pieces</strong><br /><small data-wf-i18n="wf.idx.k3">Minimum Order Quantity</small>
         </div>
         <div class="wf-box" style="margin:0; text-align:center;">
-          <strong>100% CMM</strong><br /><small>Inspection Report (FAI)</small>
+          <strong>100% CMM</strong><br /><small data-wf-i18n="wf.idx.k4">Inspection Report (FAI)</small>
         </div>
       </div>
     </section>
 
     <section class="wf-box">
-      <h2 class="wf-section-title">[Featured Manufacturing Categories]</h2>
+      <h2 class="wf-section-title" data-wf-i18n="wf.idx.catTitle">[Featured Manufacturing Categories]</h2>
       <div class="wf-grid-3">
         <div class="wf-box" style="margin:0;">
           <div class="wf-placeholder" style="height:120px; margin-bottom:10px;">[IMG: 5-Axis Milling]</div>
-          <h3>5-Axis Aerospace Parts</h3>
+          <h3 data-wf-i18n="wf.idx.c1.h">5-Axis Aerospace Parts</h3>
           <p style="font-size:12px; margin:8px 0;">Al 7075-T6 / Complex Geometries</p>
-          <a href="products.html">Filter Category &rarr;</a>
+          <a href="products.html" data-wf-i18n="wf.idx.filterCat">Filter Category &rarr;</a>
         </div>
         <div class="wf-box" style="margin:0;">
           <div class="wf-placeholder" style="height:120px; margin-bottom:10px;">[IMG: Swiss Turning]</div>
-          <h3>Medical &amp; Micro Turning</h3>
+          <h3 data-wf-i18n="wf.idx.c2.h">Medical &amp; Micro Turning</h3>
           <p style="font-size:12px; margin:8px 0;">Ti-6Al-4V / SS 316L / ISO 13485</p>
-          <a href="products.html">Filter Category &rarr;</a>
+          <a href="products.html" data-wf-i18n="wf.idx.filterCat">Filter Category &rarr;</a>
         </div>
         <div class="wf-box" style="margin:0;">
           <div class="wf-placeholder" style="height:120px; margin-bottom:10px;">[IMG: EV Thermal]</div>
-          <h3>EV &amp; Hydraulic Components</h3>
+          <h3 data-wf-i18n="wf.idx.c3.h">EV &amp; Hydraulic Components</h3>
           <p style="font-size:12px; margin:8px 0;">IATF 16949 / Pressure Tested</p>
-          <a href="products.html">Filter Category &rarr;</a>
+          <a href="products.html" data-wf-i18n="wf.idx.filterCat">Filter Category &rarr;</a>
         </div>
       </div>
     </section>
 
     <section class="wf-box" style="text-align: center;">
-      <h2>[Bottom Conversion CTA Block]</h2>
-      <p style="margin: 8px 0 14px;">Need DFM Feedback &amp; Engineering Quote within 24 Hours?</p>
-      <a href="rfq.html" class="wf-btn wf-btn-primary">Upload Specs &amp; Request Quote &rarr;</a>
+      <h2 data-wf-i18n="wf.idx.ctaBoxTitle">[Bottom Conversion CTA Block]</h2>
+      <p style="margin: 8px 0 14px;" data-wf-i18n="wf.idx.ctaBoxP">Need DFM Feedback &amp; Engineering Quote within 24 Hours?</p>
+      <a href="rfq.html" class="wf-btn wf-btn-primary" data-wf-i18n="wf.idx.ctaBoxBtn">Upload Specs &amp; Request Quote &rarr;</a>
     </section>
   </main>
 
   <footer class="container wf-footer">
     <p>[FOOTER WIREFRAME] ApexPrecision Mfg Co., Ltd. | Sitemap: Home | Products | Capabilities | Technical Resources | RFQ Contact</p>
   </footer>
+  <script src="wf-i18n.js"></script>
 </body>
 </html>

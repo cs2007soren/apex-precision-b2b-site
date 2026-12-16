@@ -8,37 +8,43 @@
 </head>
 <body>
   <div class="wf-banner">
-    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
-    <span><a href="../contact.html">Switch to Final Website &rarr;</a></span>
+    <span data-wf-i18n="wf.banner">TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <div class="wf-banner-right">
+      <div class="wf-lang-switch" role="group" aria-label="Wireframe Language">
+        <button type="button" data-wf-btn="en" class="active">EN</button>
+        <button type="button" data-wf-btn="zh">中文</button>
+      </div>
+      <a href="../contact.html" data-wf-i18n="wf.toFinal">Switch to Final Website &rarr;</a>
+    </div>
   </div>
 
   <header class="wf-header">
     <div class="container wf-header-inner">
       <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
       <nav class="wf-nav">
-        <a href="index.html">Home</a>
-        <a href="products.html">Products (Filter)</a>
-        <a href="product-detail.html">Spec &amp; PDF Detail</a>
-        <a class="active wf-btn wf-btn-primary" href="rfq.html">Request Quote (RFQ)</a>
+        <a href="index.html" data-wf-i18n="wf.nav.home">Home</a>
+        <a href="products.html" data-wf-i18n="wf.nav.products">Products (Filter)</a>
+        <a href="product-detail.html" data-wf-i18n="wf.nav.detail">Spec &amp; PDF Detail</a>
+        <a class="active wf-btn wf-btn-primary" href="rfq.html" data-wf-i18n="wf.nav.rfq">Request Quote (RFQ)</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="wf-flow-bar">
+    <div class="wf-flow-bar" data-wf-i18n="wf.rfq.flow">
       <strong>CORE USER FLOW STEP 4 / 4:</strong> <a href="index.html">Home</a> &rarr; <a href="products.html">Products</a> &rarr; <a href="product-detail.html">Spec Detail</a> &rarr; <strong>Submit Technical RFQ &amp; Confirmation</strong>
     </div>
 
     <section class="wf-box wf-grid-2">
       <div>
-        <h1 class="wf-section-title">[Technical RFQ Submission Form]</h1>
+        <h1 class="wf-section-title" data-wf-i18n="wf.rfq.title">[Technical RFQ Submission Form]</h1>
         <form id="wfRfqForm">
           <div class="wf-form-group">
-            <label for="wfPartSku">Reference Part / SKU</label>
+            <label for="wfPartSku" data-wf-i18n="wf.rfq.l1">Reference Part / SKU</label>
             <input id="wfPartSku" class="wf-input" type="text" value="APX-CNC-501" />
           </div>
           <div class="wf-form-group">
-            <label for="wfRfqMat">Required Material</label>
+            <label for="wfRfqMat" data-wf-i18n="wf.rfq.l2">Required Material</label>
             <select id="wfRfqMat" class="wf-select">
               <option>Aluminum 7075-T6</option>
               <option>Aluminum 6061-T6</option>
@@ -48,29 +54,29 @@
             </select>
           </div>
           <div class="wf-form-group">
-            <label for="wfQty">Target Order Quantity (MOQ: 5+)</label>
+            <label for="wfQty" data-wf-i18n="wf.rfq.l3">Target Order Quantity (MOQ: 5+)</label>
             <input id="wfQty" class="wf-input" type="number" value="50" min="1" required />
           </div>
           <div class="wf-form-group">
-            <label for="wfEmail">Business Email *</label>
+            <label for="wfEmail" data-wf-i18n="wf.rfq.l4">Business Email *</label>
             <input id="wfEmail" class="wf-input" type="email" placeholder="engineer@company.com" required />
           </div>
           <div class="wf-form-group">
-            <label for="wfNotes">Tolerance / Surface / CAD Drawing Notes</label>
+            <label for="wfNotes" data-wf-i18n="wf.rfq.l5">Tolerance / Surface / CAD Drawing Notes</label>
             <textarea id="wfNotes" class="wf-textarea" rows="3" placeholder="Specify critical tolerances (+/-0.005mm), threading, surface finish, or attach STEP link..."></textarea>
           </div>
-          <button type="submit" class="wf-btn wf-btn-primary">Submit Technical RFQ &rarr;</button>
+          <button type="submit" class="wf-btn wf-btn-primary" data-wf-i18n="wf.rfq.submit">Submit Technical RFQ &rarr;</button>
         </form>
       </div>
 
       <div>
-        <h2 class="wf-section-title">[Flow Output / Engineering Confirmation]</h2>
+        <h2 class="wf-section-title" data-wf-i18n="wf.rfq.outTitle">[Flow Output / Engineering Confirmation]</h2>
         <div id="wfResult" class="wf-box" style="background:#f9f9f9;">
-          <p><strong>Waiting for submission...</strong></p>
-          <p style="font-size:12px; margin-top:8px;">Fill out the wireframe RFQ form on the left and click Submit to verify the conversion end-state.</p>
+          <p data-wf-i18n="wf.rfq.wait"><strong>Waiting for submission...</strong></p>
+          <p style="font-size:12px; margin-top:8px;" data-wf-i18n="wf.rfq.waitSub">Fill out the wireframe RFQ form on the left and click Submit to verify the conversion end-state.</p>
         </div>
         <div class="wf-box">
-          <strong>[Wireframe Process Checklist]</strong>
+          <strong data-wf-i18n="wf.rfq.chkTitle">[Wireframe Process Checklist]</strong>
           <ul style="font-size:12px; margin-left:18px; margin-top:8px;">
             <li>Auto-capture Part SKU from detail page URL</li>
             <li>Validate technical specs &amp; email format</li>
@@ -82,14 +88,24 @@
     </section>
   </main>
 
+  <script src="wf-i18n.js"></script>
   <script>
     const p = new URLSearchParams(window.location.search);
     if (p.get("sku")) document.getElementById("wfPartSku").value = p.get("sku");
 
     document.getElementById("wfRfqForm").addEventListener("submit", function (e) {
       e.preventDefault();
+      const zh = window.WF_I18N && window.WF_I18N.getLang() === "zh";
       const ticket = "RFQ-WF-" + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById("wfResult").innerHTML = `
+      document.getElementById("wfResult").innerHTML = zh
+        ? `
+        <p><strong>[提交成功] 线框询盘已受理</strong></p>
+        <p style="font-size:13px; margin-top:6px;">工单编号: <strong>${ticket}</strong></p>
+        <p style="font-size:12px; margin-top:4px;">零件: ${document.getElementById("wfPartSku").value} | 数量: ${document.getElementById("wfQty").value} 件</p>
+        <p style="font-size:12px; margin-top:4px;">买家邮箱: ${document.getElementById("wfEmail").value}</p>
+        <p style="font-size:12px; margin-top:8px;"><em>正式系统下一步：自动发送确认邮件 + 记录转化数据。</em></p>
+      `
+        : `
         <p><strong>[SUCCESS] RFQ SUBMITTED</strong></p>
         <p style="font-size:13px; margin-top:6px;">Ticket ID: <strong>${ticket}</strong></p>
         <p style="font-size:12px; margin-top:4px;">Part: ${document.getElementById("wfPartSku").value} | Qty: ${document.getElementById("wfQty").value} pcs</p>

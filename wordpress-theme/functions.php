@@ -19,9 +19,10 @@ function apex_theme_setup() {
 add_action( 'after_setup_theme', 'apex_theme_setup' );
 
 function apex_enqueue_assets() {
-    wp_enqueue_style( 'apex-main-style', get_template_directory_uri() . '/assets/styles.css', array(), '1.0.0' );
-    wp_enqueue_script( 'apex-data', get_template_directory_uri() . '/assets/data.js', array(), '1.0.0', true );
-    wp_enqueue_script( 'apex-main-js', get_template_directory_uri() . '/assets/main.js', array( 'apex-data' ), '1.0.0', true );
+    wp_enqueue_style( 'apex-main-style', get_template_directory_uri() . '/assets/styles.css', array(), '1.1.0' );
+    wp_enqueue_script( 'apex-data', get_template_directory_uri() . '/assets/data.js', array(), '1.1.0', true );
+    wp_enqueue_script( 'apex-i18n', get_template_directory_uri() . '/assets/i18n.js', array( 'apex-data' ), '1.1.0', true );
+    wp_enqueue_script( 'apex-main-js', get_template_directory_uri() . '/assets/main.js', array( 'apex-data', 'apex-i18n' ), '1.1.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'apex_enqueue_assets' );
 

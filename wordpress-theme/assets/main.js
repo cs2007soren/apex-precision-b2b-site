@@ -1,12 +1,42 @@
 /**
  * ApexPrecision Manufacturing Co., Ltd.
- * Core Interactive Logic: Filtering, Spec Detail, RFQ Workflow, GA4 Event Hook
+ * Core Interactive Logic: Filtering, Spec Detail, RFQ Workflow, GA4 Event Hook & EN/ZH Bilingual Support
  */
 
 (function () {
   "use strict";
 
   const DATA = window.APEX_DATA || {};
+  const I18N = window.APEX_I18N || {
+    getLang: () => "en",
+    setLang: () => {},
+    apply: () => {},
+    PRODUCTS_ZH: {},
+    RESOURCES_ZH: {},
+    FAQS_ZH: [],
+    LABELS_ZH: {}
+  };
+
+  function isZh() {
+    return I18N.getLang() === "zh";
+  }
+
+  function getLocalizedProduct(p) {
+    if (!isZh() || !I18N.PRODUCTS_ZH || !I18N.PRODUCTS_ZH[p.sku]) {
+      return p;
+    }
+    const z = I18N.PRODUCTS_ZH[p.sku];
+    return Object.assign({}, p, {
+      name: z.name || p.name,
+      category: z.category || p.category,
+      industry: z.industry || p.industry,
+      surfaceFinish: z.surfaceFinish || p.surfaceFinish,
+      moq: z.moq || p.moq,
+      leadTime: z.leadTime || p.leadTime,
+      summary: z.summary || p.summary,
+      zhSpecs: z.specs || null
+    });
+  }
 
   // Lightweight Analytics Helper (GA4 + Local Event Verification Log)
   window.apexTrackEvent = function (eventName, params) {
@@ -36,6 +66,16 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Language Switcher Initialization
+  function initLanguageSwitcher() {
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        I18N.setLang(btn.getAttribute("data-lang-btn"));
+      });
+    });
+    I18N.apply(I18N.getLang());
+  }
+
   // Mobile Menu Toggle
   function initMobileNav() {
     const btn = document.getElementById("mobileMenuBtn");
@@ -62,13 +102,16 @@
   }
 
   // Build Product Card HTML
-  function createProductCard(p) {
-    const detailUrl = "product-detail.html?id=" + encodeURIComponent(p.sku);
+  function createProductCard(rawProduct) {
+    const p = getLocalizedProduct(rawProduct);
+    const zh = isZh();
+    const L = I18N.LABELS_ZH || {};
+    const detailUrl = "product-detail.html?id=" + encodeURIComponent(rawProduct.sku);
     const rfqUrl =
       "contact.html?sku=" +
-      encodeURIComponent(p.sku) +
+      encodeURIComponent(rawProduct.sku) +
       "&material=" +
-      encodeURIComponent(p.material);
+      encodeURIComponent(rawProduct.material);
 
     return `
       <article class="card">
@@ -84,13 +127,13 @@
           <h3 class="card-title"><a href="${detailUrl}" style="color:inherit;">${escapeHtml(p.name)}</a></h3>
           <p class="card-text">${escapeHtml(p.summary)}</p>
           <ul class="spec-mini-list">
-            <li><span>Material</span><span>${escapeHtml(p.material)}</span></li>
-            <li><span>Industry</span><span>${escapeHtml(p.industry)}</span></li>
-            <li><span>MOQ / Lead Time</span><span>${escapeHtml(p.moq)} · ${escapeHtml(p.leadTime)}</span></li>
+            <li><span>${zh ? L.material : "Material"}</span><span>${escapeHtml(p.material)}</span></li>
+            <li><span>${zh ? L.industry : "Industry"}</span><span>${escapeHtml(p.industry)}</span></li>
+            <li><span>${zh ? L.moqLead : "MOQ / Lead Time"}</span><span>${escapeHtml(p.moq)} · ${escapeHtml(p.leadTime)}</span></li>
           </ul>
           <div class="card-actions">
-            <a href="${detailUrl}" class="btn btn-outline btn-sm">Specs &amp; PDF</a>
-            <a href="${rfqUrl}" class="btn btn-primary btn-sm">Request Quote</a>
+            <a href="${detailUrl}" class="btn btn-outline btn-sm">${zh ? L.specsBtn : "Specs &amp; PDF"}</a>
+            <a href="${rfqUrl}" class="btn btn-primary btn-sm">${zh ? L.quoteBtn : "Request Quote"}</a>
           </div>
         </div>
       </article>
@@ -98,17 +141,18 @@
   }
 
   // Home Featured Products (Show top 4)
-  function initHomeFeatured() {
+  function renderHomeFeatured() {
     const grid = document.getElementById("homeFeaturedGrid");
     if (!grid || !DATA.products) return;
     grid.innerHTML = DATA.products.slice(0, 4).map(createProductCard).join("");
   }
 
   // GEO FAQ Accordion Rendering
-  function initFaqList() {
+  function renderFaqList() {
     const container = document.getElementById("geoFaqList");
     if (!container || !DATA.faqs) return;
-    container.innerHTML = DATA.faqs
+    const list = isZh() && I18N.FAQS_ZH && I18N.FAQS_ZH.length ? I18N.FAQS_ZH : DATA.faqs;
+    container.innerHTML = list
       .map(
         (item, idx) => `
       <details class="faq-item"${idx === 0 ? " open" : ""}>
@@ -121,6 +165,7 @@
   }
 
   // Products Catalog Page Filtering
+  let productsFilterController = null;
   function initProductsCatalog() {
     const grid = document.getElementById("productsGrid");
     if (!grid || !DATA.products) return;
@@ -133,7 +178,6 @@
     const countEl = document.getElementById("productResultCount");
     const resetBtn = document.getElementById("resetFiltersBtn");
 
-    // Pre-apply query parameters from URL if present
     const params = new URLSearchParams(window.location.search);
     if (params.get("category") && catEl) catEl.value = params.get("category");
     if (params.get("industry") && indEl) indEl.value = params.get("industry");
@@ -152,22 +196,27 @@
         if (tol !== "all" && p.tolerance !== tol) return false;
         if (ind !== "all" && p.industry !== ind) return false;
         if (query) {
-          const hay = (p.sku + " " + p.name + " " + p.material + " " + p.summary + " " + p.industry).toLowerCase();
+          const lp = getLocalizedProduct(p);
+          const hay = (p.sku + " " + p.name + " " + lp.name + " " + p.material + " " + p.summary + " " + lp.summary + " " + p.industry).toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
       });
 
       if (countEl) {
-        countEl.textContent = matched.length + " matching precision components";
+        countEl.textContent = isZh()
+          ? "共 " + matched.length + (I18N.LABELS_ZH.countSuffix || " 款精密零件")
+          : matched.length + " matching precision components";
       }
 
       if (!matched.length) {
+        const zh = isZh();
+        const L = I18N.LABELS_ZH || {};
         grid.innerHTML = `
           <div class="panel" style="grid-column: 1 / -1; text-align:center; padding:42px 20px;">
-            <h3 style="margin-bottom:8px;">No exact standard SKU matches those filters</h3>
-            <p style="color:var(--color-text-muted); margin-bottom:16px;">We manufacture 100% custom OEM parts from your 3D STEP/IGES CAD drawings.</p>
-            <a href="contact.html" class="btn btn-primary">Send Custom Drawing for Quote</a>
+            <h3 style="margin-bottom:8px;">${zh ? L.noMatchTitle : "No exact standard SKU matches those filters"}</h3>
+            <p style="color:var(--color-text-muted); margin-bottom:16px;">${zh ? L.noMatchDesc : "We manufacture 100% custom OEM parts from your 3D STEP/IGES CAD drawings."}</p>
+            <a href="contact.html" class="btn btn-primary">${zh ? L.noMatchBtn : "Send Custom Drawing for Quote"}</a>
           </div>
         `;
       } else {
@@ -189,9 +238,7 @@
       }
     });
 
-    if (searchEl) {
-      searchEl.addEventListener("input", renderFiltered);
-    }
+    if (searchEl) searchEl.addEventListener("input", renderFiltered);
 
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
@@ -204,48 +251,57 @@
       });
     }
 
+    productsFilterController = renderFiltered;
     renderFiltered();
   }
 
   // Product Detail Page Renderer
-  function initProductDetail() {
+  function renderProductDetail() {
     const titleEl = document.getElementById("detailTitle");
     if (!titleEl || !DATA.products) return;
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || "APX-CNC-501";
-    const product = DATA.products.find((p) => p.sku === id) || DATA.products[0];
+    const rawProduct = DATA.products.find((p) => p.sku === id) || DATA.products[0];
+    const product = getLocalizedProduct(rawProduct);
+    const zh = isZh();
 
     document.title = product.name + " (" + product.sku + ") | ApexPrecision Mfg";
     const bc = document.getElementById("detailBreadcrumbName");
     if (bc) bc.textContent = product.sku;
 
-    document.getElementById("detailSku").textContent = "SKU: " + product.sku;
+    document.getElementById("detailSku").textContent = (zh ? I18N.LABELS_ZH.skuPrefix : "SKU: ") + product.sku;
     document.getElementById("detailCategory").textContent = product.category;
     document.getElementById("detailTitle").textContent = product.name;
     document.getElementById("detailSummary").textContent = product.summary;
 
     const imgEl = document.getElementById("detailImage");
     if (imgEl) {
-      imgEl.src = product.image;
-      imgEl.alt = product.name + " - " + product.material;
+      imgEl.src = rawProduct.image;
+      imgEl.alt = product.name + " - " + rawProduct.material;
     }
 
     const certsEl = document.getElementById("detailCerts");
     if (certsEl) {
-      certsEl.innerHTML = product.certifications
+      certsEl.innerHTML = rawProduct.certifications
         .map((c) => `<span class="tag tag-blue">${escapeHtml(c)}</span>`)
         .join("");
     }
 
     const tableBody = document.getElementById("detailSpecsBody");
     if (tableBody) {
-      tableBody.innerHTML = Object.entries(product.specs)
+      const entries = Object.entries(rawProduct.specs).map(function ([k, v]) {
+        if (zh && product.zhSpecs && product.zhSpecs[k]) {
+          return product.zhSpecs[k];
+        }
+        return [k, v];
+      });
+      tableBody.innerHTML = entries
         .map(
-          ([k, v]) => `
+          ([label, val]) => `
         <tr>
-          <th>${escapeHtml(k)}</th>
-          <td>${escapeHtml(v)}</td>
+          <th>${escapeHtml(label)}</th>
+          <td>${escapeHtml(val)}</td>
         </tr>
       `
         )
@@ -254,9 +310,9 @@
 
     const rfqUrl =
       "contact.html?sku=" +
-      encodeURIComponent(product.sku) +
+      encodeURIComponent(rawProduct.sku) +
       "&material=" +
-      encodeURIComponent(product.material);
+      encodeURIComponent(rawProduct.material);
 
     const rfqBtn = document.getElementById("detailRfqBtn");
     if (rfqBtn) rfqBtn.href = rfqUrl;
@@ -266,63 +322,65 @@
 
     const pdfBtn = document.getElementById("detailPdfBtn");
     if (pdfBtn) {
-      pdfBtn.href = product.datasheet;
-      pdfBtn.setAttribute("data-pdf-doc", product.sku + "-Datasheet.pdf");
+      pdfBtn.href = rawProduct.datasheet;
+      pdfBtn.setAttribute("data-pdf-doc", rawProduct.sku + "-Datasheet.pdf");
     }
 
-    // Related Products
     const relatedEl = document.getElementById("relatedProductsGrid");
     if (relatedEl) {
-      const related = DATA.products.filter((p) => p.sku !== product.sku).slice(0, 3);
+      const related = DATA.products.filter((p) => p.sku !== rawProduct.sku).slice(0, 3);
       relatedEl.innerHTML = related.map(createProductCard).join("");
     }
 
-    // Inject Product JSON-LD Schema for SEO & GEO
-    const schema = {
-      "@context": "https://schema.org/",
-      "@type": "Product",
-      name: product.name,
-      sku: product.sku,
-      description: product.summary,
-      material: product.material,
-      brand: {
-        "@type": "Brand",
-        name: "ApexPrecision Manufacturing"
-      },
-      manufacturer: {
-        "@type": "Organization",
-        name: "ApexPrecision Manufacturing Co., Ltd."
-      }
-    };
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(schema);
-    document.head.appendChild(script);
+    if (!document.getElementById("productJsonLd")) {
+      const schema = {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        name: rawProduct.name,
+        sku: rawProduct.sku,
+        description: rawProduct.summary,
+        material: rawProduct.material,
+        brand: { "@type": "Brand", name: "ApexPrecision Manufacturing" },
+        manufacturer: { "@type": "Organization", name: "ApexPrecision Manufacturing Co., Ltd." }
+      };
+      const script = document.createElement("script");
+      script.id = "productJsonLd";
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
   }
 
   // Technical Resources Page Renderer
-  function initResourcesPage() {
+  function renderResourcesPage() {
     const grid = document.getElementById("resourcesCatalogGrid");
     if (!grid || !DATA.resources) return;
+    const zh = isZh();
 
     const docCards = DATA.resources
-      .map(
-        (r) => `
+      .map(function (r) {
+        const z = zh && I18N.RESOURCES_ZH[r.id] ? I18N.RESOURCES_ZH[r.id] : null;
+        const title = z ? z.title : r.title;
+        const type = z ? z.type : r.type;
+        const pages = z ? z.pages : r.pages;
+        const desc = z ? z.desc : r.desc;
+        const btnLabel = z ? z.btn + " (" + r.updated + ")" : "Download PDF (" + r.updated + ")";
+        return `
       <article class="card">
         <div class="card-body">
           <div class="card-meta">
-            <span class="tag tag-blue">${escapeHtml(r.type)}</span>
-            <span class="tag">${escapeHtml(r.pages)}</span>
+            <span class="tag tag-blue">${escapeHtml(type)}</span>
+            <span class="tag">${escapeHtml(pages)}</span>
           </div>
-          <h3 class="card-title">${escapeHtml(r.title)}</h3>
-          <p class="card-text">${escapeHtml(r.desc)}</p>
+          <h3 class="card-title">${escapeHtml(title)}</h3>
+          <p class="card-text">${escapeHtml(desc)}</p>
           <div class="card-actions" style="margin-top:auto;">
-            <a href="${escapeHtml(r.file)}" target="_blank" download class="btn btn-primary btn-sm" data-pdf-doc="${escapeHtml(r.id)}.pdf">Download PDF (${escapeHtml(r.updated)})</a>
+            <a href="${escapeHtml(r.file)}" target="_blank" download class="btn btn-primary btn-sm" data-pdf-doc="${escapeHtml(r.id)}.pdf">${escapeHtml(btnLabel)}</a>
           </div>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join("");
 
     grid.innerHTML = docCards;
@@ -330,16 +388,17 @@
     const sheetTable = document.getElementById("partDatasheetRows");
     if (sheetTable && DATA.products) {
       sheetTable.innerHTML = DATA.products
-        .map(
-          (p) => `
+        .map(function (raw) {
+          const p = getLocalizedProduct(raw);
+          return `
         <tr>
           <td><strong>${escapeHtml(p.sku)}</strong></td>
           <td>${escapeHtml(p.name)}</td>
           <td>${escapeHtml(p.material)} · ${escapeHtml(p.tolerance)}</td>
-          <td><a href="${escapeHtml(p.datasheet)}" target="_blank" download class="btn btn-outline btn-sm" data-pdf-doc="${escapeHtml(p.sku)}-Datasheet.pdf">PDF Datasheet &darr;</a></td>
+          <td><a href="${escapeHtml(raw.datasheet)}" target="_blank" download class="btn btn-outline btn-sm" data-pdf-doc="${escapeHtml(p.sku)}-Datasheet.pdf">${zh ? I18N.LABELS_ZH.pdfSheetBtn : "PDF Datasheet &darr;"}</a></td>
         </tr>
-      `
-        )
+      `;
+        })
         .join("");
     }
   }
@@ -371,9 +430,13 @@
     if (fileInput && fileStatus) {
       fileInput.addEventListener("change", function () {
         const f = fileInput.files && fileInput.files[0];
-        fileStatus.textContent = f
-          ? "Selected CAD/PDF file: " + f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)"
-          : "No file selected (STEP, IGES, DWG, or PDF supported)";
+        if (f) {
+          fileStatus.textContent = (isZh() ? "已选择图纸文件：" : "Selected CAD/PDF file: ") + f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)";
+        } else {
+          fileStatus.textContent = isZh()
+            ? I18N.UI_ZH["con.fileEmpty"]
+            : "No file selected (STEP, IGES, DWG, or PDF supported)";
+        }
       });
     }
 
@@ -400,7 +463,6 @@
         notes: document.getElementById("rfqNotes").value.trim()
       };
 
-      // Optional remote endpoint (if user sets data-endpoint on #rfqForm, e.g., Formspree/Web3Forms)
       const endpoint = form.getAttribute("data-endpoint");
       if (endpoint && endpoint.startsWith("https://")) {
         try {
@@ -410,7 +472,7 @@
             body: JSON.stringify(payload)
           });
         } catch (err) {
-          // Continue cleanly with local confirmation receipt
+          // Continue with local receipt
         }
       }
 
@@ -430,7 +492,16 @@
       });
 
       if (receiptEl) {
-        receiptEl.innerHTML = `
+        const zh = isZh();
+        receiptEl.innerHTML = zh
+          ? `
+          <strong>询盘工单号：</strong> ${escapeHtml(ticketId)}<br />
+          <strong>参考零件 / SKU：</strong> ${escapeHtml(payload.sku || "定制图纸")}<br />
+          <strong>材质与公差：</strong> ${escapeHtml(payload.material)} · ${escapeHtml(payload.tolerance)}<br />
+          <strong>采购数量：</strong> ${escapeHtml(payload.quantity)} 件<br />
+          <strong>工程回复邮箱：</strong> ${escapeHtml(payload.email)} (${escapeHtml(payload.company)})
+        `
+          : `
           <strong>Ticket ID:</strong> ${escapeHtml(ticketId)}<br />
           <strong>Reference Part / SKU:</strong> ${escapeHtml(payload.sku || "Custom Drawing")}<br />
           <strong>Material &amp; Tolerance:</strong> ${escapeHtml(payload.material)} · ${escapeHtml(payload.tolerance)}<br />
@@ -465,14 +536,22 @@
     });
   }
 
+  function renderDynamicSections() {
+    renderHomeFeatured();
+    renderFaqList();
+    if (productsFilterController) productsFilterController();
+    renderProductDetail();
+    renderResourcesPage();
+  }
+
+  document.addEventListener("apex:langchange", renderDynamicSections);
+
   document.addEventListener("DOMContentLoaded", function () {
+    initLanguageSwitcher();
     initMobileNav();
     initDownloadTracking();
-    initHomeFeatured();
-    initFaqList();
     initProductsCatalog();
-    initProductDetail();
-    initResourcesPage();
+    renderDynamicSections();
     initRfqForm();
   });
 })();

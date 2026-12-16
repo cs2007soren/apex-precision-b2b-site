@@ -8,29 +8,35 @@
 </head>
 <body>
   <div class="wf-banner">
-    <span>TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
-    <span><a href="../product-detail.html">Switch to Final Website &rarr;</a></span>
+    <span data-wf-i18n="wf.banner">TASK 1 DELIVERABLE: HTML BLACK &amp; WHITE WIREFRAME PROTOTYPE (LOW-FIDELITY)</span>
+    <div class="wf-banner-right">
+      <div class="wf-lang-switch" role="group" aria-label="Wireframe Language">
+        <button type="button" data-wf-btn="en" class="active">EN</button>
+        <button type="button" data-wf-btn="zh">中文</button>
+      </div>
+      <a href="../product-detail.html" data-wf-i18n="wf.toFinal">Switch to Final Website &rarr;</a>
+    </div>
   </div>
 
   <header class="wf-header">
     <div class="container wf-header-inner">
       <a class="wf-logo" href="index.html">[LOGO] APEXPRECISION MFG</a>
       <nav class="wf-nav">
-        <a href="index.html">Home</a>
-        <a href="products.html">Products (Filter)</a>
-        <a class="active" href="product-detail.html">Spec &amp; PDF Detail</a>
-        <a href="rfq.html" class="wf-btn wf-btn-primary">Request Quote (RFQ)</a>
+        <a href="index.html" data-wf-i18n="wf.nav.home">Home</a>
+        <a href="products.html" data-wf-i18n="wf.nav.products">Products (Filter)</a>
+        <a class="active" href="product-detail.html" data-wf-i18n="wf.nav.detail">Spec &amp; PDF Detail</a>
+        <a href="rfq.html" class="wf-btn wf-btn-primary" data-wf-i18n="wf.nav.rfq">Request Quote (RFQ)</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <div class="wf-flow-bar">
+    <div class="wf-flow-bar" data-wf-i18n="wf.det.flow">
       <strong>CORE USER FLOW STEP 3 / 4:</strong> <a href="index.html">Home</a> &rarr; <a href="products.html">Products</a> &rarr; <strong>Verify Engineering Specs &amp; Technical PDF</strong> &rarr; <a href="rfq.html">Step 4: Technical RFQ</a>
     </div>
 
     <section class="wf-box wf-grid-2">
-      <div class="wf-placeholder" style="min-height:280px;">
+      <div class="wf-placeholder" style="min-height:280px;" data-wf-i18n="wf.det.imgPh">
         [PRODUCT CAD / PHOTO GALLERY PLACEHOLDER]<br/>
         Main Image + Thumbnail Switcher
       </div>
@@ -38,58 +44,64 @@
         <span class="wf-tag" id="wfSkuTag">SKU: APX-CNC-501</span>
         <span class="wf-tag">AS9100D / ISO 9001</span>
         <h1 style="font-size:20px; margin:10px 0;" id="wfTitle">5-Axis Aerospace Gimbal Bracket</h1>
-        <p style="font-size:13px; margin-bottom:14px;">[Technical Summary] Multi-axis structural bracket machined from aerospace grade aluminum billet with 100% CMM inspection.</p>
+        <p style="font-size:13px; margin-bottom:14px;" data-wf-i18n="wf.det.desc">[Technical Summary] Multi-axis structural bracket machined from aerospace grade aluminum billet with 100% CMM inspection.</p>
 
         <table class="wf-table">
-          <tr><th>Specification</th><th>Value</th></tr>
-          <tr><td>Material Grade</td><td id="wfMaterial">Aluminum 7075-T6</td></tr>
-          <tr><td>Achievable Tolerance</td><td id="wfTolerance">+/-0.005 mm (ISO 2768-f)</td></tr>
-          <tr><td>Surface Finish</td><td>Type III Hard Anodized (Black)</td></tr>
-          <tr><td>Minimum Order (MOQ)</td><td>10 pcs (Prototypes supported)</td></tr>
-          <tr><td>Standard Lead Time</td><td>7-12 Business Days</td></tr>
+          <tr><th data-wf-i18n="wf.det.th1">Specification</th><th data-wf-i18n="wf.det.th2">Value</th></tr>
+          <tr><td data-wf-i18n="wf.det.r1">Material Grade</td><td id="wfMaterial">Aluminum 7075-T6</td></tr>
+          <tr><td data-wf-i18n="wf.det.r2">Achievable Tolerance</td><td id="wfTolerance">+/-0.005 mm (ISO 2768-f)</td></tr>
+          <tr><td data-wf-i18n="wf.det.r3">Surface Finish</td><td>Type III Hard Anodized (Black)</td></tr>
+          <tr><td data-wf-i18n="wf.det.r4">Minimum Order (MOQ)</td><td>10 pcs</td></tr>
+          <tr><td data-wf-i18n="wf.det.r5">Standard Lead Time</td><td>7-12 Business Days</td></tr>
         </table>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a id="wfRfqLink" href="rfq.html?sku=APX-CNC-501" class="wf-btn wf-btn-primary">Request Quote for This Part &rarr;</a>
-          <a href="../assets/docs/APX-CNC-501-Datasheet.pdf" target="_blank" class="wf-btn">[PDF] Download Datasheet</a>
+          <a id="wfRfqLink" href="rfq.html?sku=APX-CNC-501" class="wf-btn wf-btn-primary" data-wf-i18n="wf.det.rfq">Request Quote for This Part &rarr;</a>
+          <a href="../assets/docs/APX-CNC-501-Datasheet.pdf" target="_blank" class="wf-btn" data-wf-i18n="wf.det.pdf">[PDF] Download Datasheet</a>
         </div>
       </div>
     </section>
 
     <section class="wf-box">
-      <h2 class="wf-section-title">[Technical Documentation &amp; Inspection Tabs]</h2>
+      <h2 class="wf-section-title" data-wf-i18n="wf.det.tabsTitle">[Technical Documentation &amp; Inspection Tabs]</h2>
       <div class="wf-grid-3">
         <div class="wf-box" style="margin:0;">
-          <strong>1. CAD &amp; Drawing Formats</strong>
-          <p style="font-size:12px; margin-top:6px;">Accepts STEP (.stp), IGES, Parasolid, SolidWorks, PDF 2D tolerances.</p>
+          <strong data-wf-i18n="wf.det.t1">1. CAD &amp; Drawing Formats</strong>
+          <p style="font-size:12px; margin-top:6px;">STEP (.stp), IGES, Parasolid, SolidWorks, PDF 2D.</p>
         </div>
         <div class="wf-box" style="margin:0;">
-          <strong>2. Quality Inspection</strong>
-          <p style="font-size:12px; margin-top:6px;">Zeiss CMM FAI Report + Material Mill Cert included per batch.</p>
+          <strong data-wf-i18n="wf.det.t2">2. Quality Inspection</strong>
+          <p style="font-size:12px; margin-top:6px;">Zeiss CMM FAI Report + Material Mill Cert.</p>
         </div>
         <div class="wf-box" style="margin:0;">
-          <strong>3. Export Packaging</strong>
-          <p style="font-size:12px; margin-top:6px;">Anti-static foam tray + Vacuum-sealed VCI bag + ISPM-15 crate.</p>
+          <strong data-wf-i18n="wf.det.t3">3. Export Packaging</strong>
+          <p style="font-size:12px; margin-top:6px;">VCI vacuum bag + foam tray + ISPM-15 crate.</p>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="wf-i18n.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const sku = params.get("sku") || "APX-CNC-501";
     const map = {
-      "APX-CNC-501": { name: "5-Axis Aerospace Gimbal Bracket", mat: "Aluminum 7075-T6", tol: "+/-0.005 mm" },
-      "APX-MED-204": { name: "Titanium Bone Fixation Coupling", mat: "Titanium Ti-6Al-4V", tol: "+/-0.005 mm" },
-      "APX-EV-310": { name: "EV Battery Liquid Cooling Plate", mat: "Aluminum 6061-T6", tol: "+/-0.015 mm" },
-      "APX-HYD-408": { name: "SS 316L Hydraulic Valve Manifold", mat: "Stainless Steel 316L", tol: "+/-0.010 mm" }
+      "APX-CNC-501": { name: "5-Axis Aerospace Gimbal Bracket", zh: "5轴航空结构云台支架", mat: "Aluminum 7075-T6", tol: "+/-0.005 mm" },
+      "APX-MED-204": { name: "Titanium Bone Fixation Coupling", zh: "医疗钛合金骨科固定接头", mat: "Titanium Ti-6Al-4V", tol: "+/-0.005 mm" },
+      "APX-EV-310": { name: "EV Battery Liquid Cooling Plate", zh: "新能源电池液冷散热板", mat: "Aluminum 6061-T6", tol: "+/-0.015 mm" },
+      "APX-HYD-408": { name: "SS 316L Hydraulic Valve Manifold", zh: "高压316L不锈钢液压阀块", mat: "Stainless Steel 316L", tol: "+/-0.010 mm" }
     };
     const item = map[sku] || map["APX-CNC-501"];
+    function updateTitle() {
+      const zh = window.WF_I18N && window.WF_I18N.getLang() === "zh";
+      document.getElementById("wfTitle").textContent = zh ? item.zh : item.name;
+    }
     document.getElementById("wfSkuTag").textContent = "SKU: " + sku;
-    document.getElementById("wfTitle").textContent = item.name;
     document.getElementById("wfMaterial").textContent = item.mat;
     document.getElementById("wfTolerance").textContent = item.tol;
     document.getElementById("wfRfqLink").href = "rfq.html?sku=" + encodeURIComponent(sku);
+    document.querySelectorAll("[data-wf-btn]").forEach(btn => btn.addEventListener("click", () => setTimeout(updateTitle, 0)));
+    document.addEventListener("DOMContentLoaded", updateTitle);
   </script>
 </body>
 </html>

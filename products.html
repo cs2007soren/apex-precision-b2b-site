@@ -12,11 +12,11 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span>ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span>
+        <span data-i18n="topbar.certs">ISO 9001:2015 · AS9100D · ISO 13485 · IATF 16949</span>
       </div>
       <div class="top-bar-right">
         <a href="mailto:rfq@apexprecision-mfg.example">rfq@apexprecision-mfg.example</a>
-        <a href="prototype/products.html">Wireframe Filter Prototype &rarr;</a>
+        <a href="prototype/products.html" data-i18n="topbar.protoFilter">Wireframe Filter Prototype &rarr;</a>
       </div>
     </div>
   </div>
@@ -25,25 +25,31 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-logo">
         <span class="brand-mark">APX</span>
-        <span>ApexPrecision Mfg<span class="brand-sub">Precision CNC &amp; OEM Export</span></span>
+        <span>ApexPrecision Mfg<span class="brand-sub" data-i18n="brand.sub">Precision CNC &amp; OEM Export</span></span>
       </a>
-      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav">Menu &#9776;</button>
       <nav id="mainNav" class="main-nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link active">Products</a>
-        <a href="capabilities.html" class="nav-link">Capabilities</a>
-        <a href="resources.html" class="nav-link">Resources</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Request Quote</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+        <a href="products.html" class="nav-link active" data-i18n="nav.products">Products</a>
+        <a href="capabilities.html" class="nav-link" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="resources.html" class="nav-link" data-i18n="nav.resources">Resources</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">About Us</a>
+        <a href="contact.html" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.rfq">Request Quote</a>
       </nav>
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="active">EN</button>
+          <button type="button" data-lang-btn="zh">中文</button>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mainNav" data-i18n="nav.menu">Menu &#9776;</button>
+      </div>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Products</div>
-      <h1>Precision Machined Components Catalog</h1>
-      <p>Filter representative OEM parts by machining process, alloy grade, dimensional tolerance, or application sector. Every SKU includes full specifications and a downloadable engineering PDF.</p>
+      <div class="breadcrumb" data-i18n-html="prod.bc"><a href="index.html">Home</a> / Products</div>
+      <h1 data-i18n="prod.h1">Precision Machined Components Catalog</h1>
+      <p data-i18n="prod.lead">Filter representative OEM parts by machining process, alloy grade, dimensional tolerance, or application sector. Every SKU includes full specifications and a downloadable engineering PDF.</p>
     </div>
   </section>
 
@@ -52,20 +58,20 @@
       <div class="filter-panel">
         <div class="filter-grid">
           <div class="form-group">
-            <label for="filterCategory">Machining Process</label>
+            <label for="filterCategory" data-i18n="prod.f.cat">Machining Process</label>
             <select id="filterCategory" class="form-control">
-              <option value="all">All Processes</option>
-              <option value="5-Axis CNC Milling">5-Axis CNC Milling</option>
-              <option value="Swiss CNC Turning">Swiss CNC Turning</option>
-              <option value="Thermal & EV Housing">Thermal &amp; EV Housing</option>
-              <option value="Precision Multi-Axis">Precision Multi-Axis</option>
+              <option value="all" data-i18n="prod.f.allCat">All Processes</option>
+              <option value="5-Axis CNC Milling" data-i18n="prod.opt.c1">5-Axis CNC Milling</option>
+              <option value="Swiss CNC Turning" data-i18n="prod.opt.c2">Swiss CNC Turning</option>
+              <option value="Thermal & EV Housing" data-i18n="prod.opt.c3">Thermal &amp; EV Housing</option>
+              <option value="Precision Multi-Axis" data-i18n="prod.opt.c4">Precision Multi-Axis</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="filterMaterial">Material Grade</label>
+            <label for="filterMaterial" data-i18n="prod.f.mat">Material Grade</label>
             <select id="filterMaterial" class="form-control">
-              <option value="all">All Materials</option>
+              <option value="all" data-i18n="prod.f.allMat">All Materials</option>
               <option value="Aluminum 7075-T6">Aluminum 7075-T6</option>
               <option value="Aluminum 6061-T6">Aluminum 6061-T6</option>
               <option value="Titanium Ti-6Al-4V">Titanium Ti-6Al-4V</option>
@@ -75,9 +81,9 @@
           </div>
 
           <div class="form-group">
-            <label for="filterTolerance">Tolerance Class</label>
+            <label for="filterTolerance" data-i18n="prod.f.tol">Tolerance Class</label>
             <select id="filterTolerance" class="form-control">
-              <option value="all">All Tolerances</option>
+              <option value="all" data-i18n="prod.f.allTol">All Tolerances</option>
               <option value="±0.005 mm">±0.005 mm (Ultra-Precision)</option>
               <option value="±0.008 mm">±0.008 mm</option>
               <option value="±0.010 mm">±0.010 mm</option>
@@ -86,26 +92,26 @@
           </div>
 
           <div class="form-group">
-            <label for="filterIndustry">Target Industry</label>
+            <label for="filterIndustry" data-i18n="prod.f.ind">Target Industry</label>
             <select id="filterIndustry" class="form-control">
-              <option value="all">All Industries</option>
-              <option value="Aerospace & Robotics">Aerospace &amp; Robotics</option>
-              <option value="Medical Devices">Medical Devices</option>
-              <option value="EV & New Energy">EV &amp; New Energy</option>
-              <option value="Industrial Automation">Industrial Automation</option>
+              <option value="all" data-i18n="prod.f.allInd">All Industries</option>
+              <option value="Aerospace & Robotics" data-i18n="prod.opt.i1">Aerospace &amp; Robotics</option>
+              <option value="Medical Devices" data-i18n="prod.opt.i2">Medical Devices</option>
+              <option value="EV & New Energy" data-i18n="prod.opt.i3">EV &amp; New Energy</option>
+              <option value="Industrial Automation" data-i18n="prod.opt.i4">Industrial Automation</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="filterSearch">Search SKU / Keyword</label>
-            <input id="filterSearch" type="search" class="form-control" placeholder="e.g. APX-CNC-501, flange..." />
+            <label for="filterSearch" data-i18n="prod.f.search">Search SKU / Keyword</label>
+            <input id="filterSearch" type="search" class="form-control" placeholder="e.g. APX-CNC-501, flange..." data-i18n-ph="prod.f.searchPh" />
           </div>
         </div>
       </div>
 
       <div class="filter-summary-bar">
         <span id="productResultCount">Loading precision components...</span>
-        <button id="resetFiltersBtn" type="button" class="btn btn-outline btn-sm">Reset All Filters</button>
+        <button id="resetFiltersBtn" type="button" class="btn btn-outline btn-sm" data-i18n="prod.f.reset">Reset All Filters</button>
       </div>
 
       <div id="productsGrid" class="grid-3"></div>
@@ -116,17 +122,18 @@
     <div class="container">
       <div class="footer-bottom" style="padding-top:0; border-top:none;">
         <span>&copy; 2026 ApexPrecision Manufacturing Co., Ltd.</span>
-        <span>Need custom geometry? <a href="contact.html" style="color:#93c5fd;">Send CAD files for 24h RFQ &rarr;</a></span>
+        <span data-i18n-html="prod.footerLink">Need custom geometry? <a href="contact.html" style="color:#93c5fd;">Send CAD files for 24h RFQ &rarr;</a></span>
       </div>
     </div>
   </footer>
 
   <div class="mobile-sticky-cta">
-    <a href="resources.html" class="btn btn-outline" style="flex:1;">PDF Catalogs</a>
-    <a href="contact.html" class="btn btn-primary" style="flex:1.4;">Request Quote</a>
+    <a href="resources.html" class="btn btn-outline" style="flex:1;" data-i18n="sticky.pdfs">PDF Catalogs</a>
+    <a href="contact.html" class="btn btn-primary" style="flex:1.4;" data-i18n="sticky.rfq">Request Quote</a>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
