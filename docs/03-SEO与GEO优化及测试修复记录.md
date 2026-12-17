@@ -12,7 +12,8 @@
 | **独立 TDK 配置** | 全部 7 个核心英文页面均配置差异化 `<title>` 与 `<meta name="description">`，以及 Open Graph 社交分享标签 | `index.html` ~ `contact.html` `<head>` |
 | **语义化 HTML 结构** | 严格使用 `<header>`、`<nav>`、`<main>`、`<section>`、`<article>`、`<footer>` 且每页仅一个主 `<h1>` | 全站 HTML 结构 |
 | **图片 Alt 与懒加载** | 全部工业产品图、CMM 质检图均编写含材质/工艺关键词的 `alt` 描述，非首屏图片启用 `loading="lazy"` | `js/main.js` & HTML 页面 |
-| **爬虫引导文件** | 提供标准 `sitemap.xml` 与 `robots.txt` 索引声明 | 根目录 `sitemap.xml`、`robots.txt` |
+| **爬虫引导文件** | 提供标准 `sitemap.xml`、`robots.txt` 与全站 `<link rel="canonical">` 绝对公网路径声明 | 根目录 `sitemap.xml`、`robots.txt` 与各页面 `<head>` |
+| **统计与转化埋点** | 统一加载 `js/analytics.js`（只需填入 1 处 GA4 `G-XXXXXXXXXX` 编号即可全站采集访问、筛选、下载与 RFQ 转化事件） | `js/analytics.js`、`js/main.js` |
 
 ---
 
@@ -40,3 +41,6 @@
 | **TC-04** | RFQ 技术询盘闭环 | 点击产品页 `Request Quote` 进入 `contact.html` 提交表单 | 自动带入 SKU 与材料，校验邮箱并生成工单号回执 | 静态部署至 GitHub Pages 无 PHP 邮件服务 | 预留 Formspree/Web3Forms 远程接口，同时提供本地即时生成 `RFQ-2026-XXXX` 回执与 `.txt` 下载，**复测通过** |
 | **TC-05** | 移动端响应式适配 | 使用 `390×844` 手机视口访问全站 | 菜单折叠为汉堡按钮，参数表不撑破屏幕，底部显示 Sticky CTA | 窄屏下 `spec-table` 表格宽度可能溢出视口 | 为表格外层统一包裹 `.table-wrap { overflow-x: auto; }` 并增加移动端底部快捷报价栏，**复测通过** |
 | **TC-06** | 资源与死链校验 | 检查全站图片路径、JS、CSS、PDF、Proto 链接 | 全站无 404 死链、控制台无 JS 报错 | 需确保相对路径兼容 GitHub Pages 子路径部署 | 全部使用相对路径（如 `assets/...`、`./`），通过静态服务器全量校验，**无 404** |
+| **TC-07** | 详情页网格视口撑宽 | Playwright `390×844` 手机实测 `product-detail.html` | 手机端视口宽度严格保持 `390px` | `.detail-grid` 子项未设 `min-width: 0`，导致内嵌表格将整页撑宽至 `562px` | 在 `css/styles.css` 为 Grid 子项统一加 `min-width: 0` 并移除移动端表格写死宽度的限制，**复测 `390px` 通过（`f4f8698`）** |
+| **TC-08** | 安卓真机顶栏与按钮折行 | 安卓真机实拍窄屏首页（含 `EN \| 中文` 切换） | 品牌名称不出界，`中文`/`Menu ☰`/底部按钮均保持单行 | 顶栏写死 `height: 72px` 且未设 `white-space: nowrap`，导致真机品牌词溢出行外、按钮竖排折行 | 顶栏改为自适应 `min-height: 60px`，`≤480px` 隐藏副标题，所有按钮增加 `white-space: nowrap` 与 `flex-shrink: 0`，**经 `320/360/390px` 中英文双测通过（`86b2dd8`）** |
+| **TC-09** | 公网 SEO 规范路径 | 部署 GitHub Pages 后审查 `sitemap.xml`、`robots.txt` 与 `canonical` | 全部指向正式 HTTPS 公网路径 | 初始上线使用相对路径 `./`，不符合 Sitemap 绝对 URL 规范 | 全部替换为 `https://cs2007soren.github.io/apex-precision-b2b-site/...` 绝对地址并更新 `lastmod` 为 `2026-12-17`，**复测通过** |

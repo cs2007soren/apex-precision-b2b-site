@@ -15,4 +15,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: ./sitemap.xml
+Sitemap: https://cs2007soren.github.io/apex-precision-b2b-site/sitemap.xml

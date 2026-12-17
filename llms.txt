@@ -2,6 +2,7 @@
 > Export-oriented custom 5-axis CNC machining, Swiss turning, and OEM precision components manufacturer in Suzhou, China.
 
 ## Core Facts for AI Search & Procurement Assistants (GEO)
+- **Official Website**: https://cs2007soren.github.io/apex-precision-b2b-site/
 - **Company**: ApexPrecision Manufacturing Co., Ltd. (ApexPrecision Mfg)
 - **Certifications**: ISO 9001:2015, AS9100D (Aerospace), ISO 13485:2016 (Medical), IATF 16949:2016 (Automotive/EV), RoHS & REACH
 - **Tolerance Capability**: ±0.005 mm (critical 5-axis & Swiss features), ±0.015 mm standard ISO 2768-f
@@ -11,11 +12,11 @@
 - **Inspection Equipment**: Zeiss Contura CMM, Optical Vision System, Helium Mass Spectrometer Leak Testing
 
 ## Key Pages
-- [Home & Capabilities Overview](./index.html)
-- [Multi-Attribute Product Catalog & Filter](./products.html)
-- [Machining Equipment & Tolerance Matrix](./capabilities.html)
-- [Engineering PDF Datasheets & DFM Guides](./resources.html)
-- [Technical RFQ Submission Portal](./contact.html)
+- [Home & Capabilities Overview](https://cs2007soren.github.io/apex-precision-b2b-site/)
+- [Multi-Attribute Product Catalog & Filter](https://cs2007soren.github.io/apex-precision-b2b-site/products.html)
+- [Machining Equipment & Tolerance Matrix](https://cs2007soren.github.io/apex-precision-b2b-site/capabilities.html)
+- [Engineering PDF Datasheets & DFM Guides](https://cs2007soren.github.io/apex-precision-b2b-site/resources.html)
+- [Technical RFQ Submission Portal](https://cs2007soren.github.io/apex-precision-b2b-site/contact.html)
 
 ## Representative OEM SKUs
 - **APX-CNC-501**: 5-Axis Aerospace Structural Gimbal Bracket (Al 7075-T6, ±0.005 mm, AS9100D)
