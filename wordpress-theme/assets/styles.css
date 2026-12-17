@@ -128,17 +128,20 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 72px;
-  gap: 20px;
+  min-height: 72px;
+  padding: 10px 0;
+  gap: 16px;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   color: var(--color-navy-900);
   font-weight: 800;
   font-size: 1.15rem;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
@@ -149,6 +152,7 @@ a:hover {
 .brand-mark {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-primary) 100%);
   color: #ffffff;
@@ -196,12 +200,14 @@ a:hover {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-shrink: 0;
+  gap: 8px;
 }
 
 .lang-switch {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -214,6 +220,7 @@ a:hover {
   padding: 6px 10px;
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
   color: var(--color-text-muted);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -238,6 +245,8 @@ a:hover {
   padding: 8px 12px;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--color-navy-900);
   cursor: pointer;
 }
@@ -1003,23 +1012,57 @@ a:hover {
     padding-bottom: 68px;
   }
 
+  .container {
+    padding: 0 14px;
+  }
+
   .top-bar {
     display: none;
   }
 
+  .header-inner {
+    min-height: 60px;
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    font-size: 0.98rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-switch button {
+    padding: 5px 8px;
+    font-size: 0.74rem;
+  }
+
   .mobile-menu-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    font-size: 0.82rem;
   }
 
   .main-nav {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 100%;
     left: 0;
     right: 0;
     background: #ffffff;
     border-bottom: 1px solid var(--color-border);
-    padding: 16px 20px;
+    padding: 14px 16px;
     flex-direction: column;
     align-items: stretch;
     box-shadow: var(--shadow-md);
@@ -1035,7 +1078,7 @@ a:hover {
   }
 
   .hero {
-    padding: 48px 0 56px;
+    padding: 40px 0 48px;
   }
 
   .grid-2,
@@ -1069,5 +1112,23 @@ a:hover {
 
   .mobile-sticky-cta {
     display: flex;
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .mobile-sticky-cta .btn {
+    white-space: nowrap;
+    padding: 10px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-logo {
+    font-size: 0.94rem;
   }
 }
